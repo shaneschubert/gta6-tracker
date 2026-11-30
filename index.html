@@ -1019,7 +1019,7 @@ async function connect(){
   }catch(e){SY.token=old;saveSY();$('syMsg').textContent=why(e)}
 }
 function syncUI(msg,choice){
-  const on=!!(SY.token&&SY.gist);
+  const on=!!(SY.token&&SY.gist);idle();
   $('sySetup').hidden=on&&!choice?true:on;
   $('syState').textContent=on?('Automatic backup is on. Last backed up '+(ago(SY.last)||'not yet')+'. Every change is copied to a secret file in your GitHub account, so you can restore it on any device by connecting there too.'):'Every change saves on this phone. Connect GitHub once and each change is also copied to a secret file in your account. Connecting on another device brings your progress there.';
   $('syMsg').textContent=msg||'';

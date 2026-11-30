@@ -1,5 +1,5 @@
 /* GTA 6 100% Tracker: offline cache. Bump VERSION whenever index.html changes. */
-const VERSION = 'gta6-v1';
+const VERSION = 'gta6-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
