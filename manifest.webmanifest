@@ -1,0 +1,16 @@
+{
+  "name": "GTA 6 100% Tracker",
+  "short_name": "GTA 100%",
+  "description": "Walkthrough, missables and 100% completion checklist for GTA 6.",
+  "start_url": "./#walkthrough",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#150c15",
+  "theme_color": "#ff2e74",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 100% Tracker</title>
+<meta name="theme-color" content="#ff2e74">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTA 100%">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool with swagger, patient with a first-time player
+   IDEA the in-game Progress screen crossed with a road atlas and its index: "A Long Road", chapter by chapter
+   PICTURE sunset band with the big %, continue button and 35-segment highway; the route list itself below
+   COLOUR Leonida sunset pink→orange band, white/night ground, teal done, sun yellow unlocks, pink missables
+   TYPE Anton display + Inter text
+   LAYOUT laptop: band, view tabs, chapter rail + wide list; phone: chapter chips scroll sideways, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c15);--card:light-dark(#ffffff,#211420);--soft:light-dark(#fff1ec,#2a1828);--line:light-dark(#f0d9d2,#3a2536);--ink:light-dark(#1d0f1b,#fbeef3);--mute:light-dark(#6e5866,#c4abbb);--pink:#ff2e74;--pinkink:light-dark(#c8104f,#ff7aa6);--org:#ff8a2b;--teal:light-dark(#008f8c,#2fd4c9);--sun:#ffd23f;--tealbg:light-dark(#e2f6f4,#10302e);--pinkbg:light-dark(#ffe6ee,#3a1424);--sunbg:light-dark(#fff6d6,#33290e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1440px;margin:0 auto}
+.hero{padding-top:max(clamp(24px,4vw,48px),env(safe-area-inset-top));position:relative;background:linear-gradient(160deg,#ff2e74 0%,#ff5a4d 55%,#ff9a2b 100%);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.palms{position:absolute;right:0;bottom:0;height:100%;width:min(46vw,560px);pointer-events:none;opacity:.9}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+.sub{margin:8px 0 0;max-width:62ch}
+.score{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.big{font-size:clamp(64px,11vw,124px);text-shadow:0 3px 0 rgba(90,0,40,.25)}
+.meta{display:grid;gap:4px;padding-bottom:10px;font-weight:600}
+.meta small{font-weight:400;font-size:13px;opacity:.92}
+.cont{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.cont button{min-height:48px;border:0;border-radius:12px;background:#2b1a2a;color:#fff;font:inherit;font-weight:700;padding:0 18px;cursor:pointer;text-align:left}
+.cont button.ghost{background:rgba(255,255,255,.18)}
+.cont button span{font-weight:400;opacity:.85}
+.cont button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.road{margin-top:18px;background:#2b1a2a;border-radius:10px;padding:14px 12px 10px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.lanes{display:grid;grid-template-columns:12fr 20fr 3fr;gap:10px}
+.seg{display:flex;gap:3px}
+.dash{flex:1;height:22px;border-radius:3px;background:#4a3348;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0}
+.dash i{position:absolute;inset:0 auto 0 0;background:var(--sun)}
+.dash.done i{background:#2fd4c9}
+.dash:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lanes label{display:block;color:#f6dce8;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.views{padding-top:max(8px,env(safe-area-inset-top));position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}
+.views .wrap{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.vt{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}
+.vt[aria-current=page]{background:var(--ink);color:var(--bg)}
+.vt b{font-weight:600;font-size:13px;margin-left:6px;opacity:.8}
+.save{font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer;font-weight:600}
+.save.ok{color:var(--teal);border-color:var(--teal)}
+.save.warn{color:var(--pinkink);border-color:var(--pinkink)}
+.box input[type=password],.box input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.box ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.box a{color:var(--pinkink);font-weight:600}
+.msg{font-size:14px;color:var(--mute);margin:0;min-height:1.4em}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,.vt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ck:focus-visible,.rl:focus-visible,.lk:focus-visible,.gl:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.search{flex:1 1 220px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+select{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:15px}
+.tog{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;min-height:42px;white-space:nowrap}
+.tog input{width:20px;height:20px;accent-color:var(--teal)}
+.vh{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.intro{margin:0 0 14px;color:var(--mute);max-width:80ch}
+/* glossary terms in running text */
+.gl{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-decoration-color:var(--pinkink);text-underline-offset:3px;cursor:help}
+.gl.person{text-decoration-style:solid;text-decoration-thickness:1.5px}
+.tip-pop{position:fixed;z-index:30;max-width:min(360px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.45;display:none}
+.tip-pop.on{display:block}
+.tip-pop small{display:block;font-size:13px;opacity:.75;font-weight:600;margin-bottom:2px}
+.tip-pop b{display:block;font-size:17px;margin-bottom:4px}
+.tip-pop .row{margin-top:10px;gap:6px}
+.tip-pop button{min-height:36px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font-weight:600;font-size:13px;padding:0 10px;cursor:pointer}
+/* walkthrough */
+.wt{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.rail{position:sticky;top:76px;display:grid;gap:6px}
+.rl{display:grid;gap:4px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;cursor:pointer}
+.rl b{font-size:15px}
+.rl small{color:var(--mute);font-size:13px}
+.rl .pb{height:6px}
+.rl.on{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--pink)}
+.chap{margin-bottom:36px}
+.chap h2{font-size:clamp(28px,3.4vw,38px)}
+.chh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+.chh span{color:var(--mute);font-weight:600;white-space:nowrap}
+.steps{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.st.x{background:var(--pinkbg);border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
+.st.u{background:var(--sunbg);border-color:color-mix(in srgb,var(--sun) 60%,var(--line))}
+.st.s{border-style:dashed}
+.st.dn{opacity:.62}
+.st.dn .tt{text-decoration:line-through;text-decoration-thickness:2px}
+.st.nx{outline:3px solid var(--pink);outline-offset:2px}
+.st.flash{outline:3px solid var(--teal);outline-offset:2px}
+.ck{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
+.ck svg{width:22px;height:22px;opacity:0}
+.st.dn .ck{background:var(--teal);border-color:var(--teal)}
+.st.dn .ck svg{opacity:1}
+.sh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.tt{font-weight:700;font-size:17px;line-height:1.3}
+.num{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--ink);border:0}
+button.bd{cursor:help}
+.bd.x{background:var(--pink);color:#fff}
+.bd.u{background:var(--sun);color:#2b1a00}
+.bd.s{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+.bd.o{background:color-mix(in srgb,#8b5cf6 18%,var(--card))}
+.bd.J{background:#1f6feb;color:#fff}
+.bd.L{background:#c2185b;color:#fff}
+.bd.B{background:#6b4a7a;color:#fff}
+.bd.tr{background:transparent;border:1px solid var(--line);font-weight:600}
+.sd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.sd .gl{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px;text-align:left}
+.lk i{font-style:normal;color:var(--mute);font-weight:500}
+.lk.go{border-color:var(--ink)}
+/* start here */
+.prim{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pc h3{margin:0 0 8px;font-size:20px}
+.pc p{margin:0 0 10px}
+.pc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pc.key{background:var(--soft);grid-column:1/-1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.legend span{display:flex;gap:6px;align-items:center;font-size:15px}
+/* glossary */
+.gls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.ge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.ge.flash{outline:3px solid var(--pink);outline-offset:2px}
+.ge h3{margin:0;font-size:19px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.ge h3 small{font-size:13px;color:var(--mute);font-weight:600}
+.ge p{margin:0}
+.ge .also{font-size:13px;color:var(--mute)}
+/* checklist */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.gh{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
+.gh:first-child{margin-top:0}
+.gh h2{font-size:32px}
+.gh span{color:var(--mute);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.card.done{border-color:var(--teal);background:linear-gradient(var(--tealbg),var(--card) 70%)}
+.card.flash{outline:3px solid var(--pink);outline-offset:2px}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ch h3{margin:0;font-size:18px;line-height:1.25}
+.need{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.need small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag.all{background:color-mix(in srgb,var(--pink) 16%,var(--card))}
+.tag.early{background:color-mix(in srgb,var(--sun) 35%,var(--card))}
+.pb{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--org));border-radius:99px;transition:width .3s}
+.card.done .pb i,.pb.ok i{background:var(--teal)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:700;padding:0 12px;white-space:nowrap}
+.btn.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.done .btn.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.nm{width:8.5em;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.tip{margin:0;color:var(--mute);font-size:15px}
+.tip .gl{color:var(--ink)}
+details.nt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
+textarea{width:100%;min-height:70px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-size:16px;resize:vertical}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.alt{background:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.alt h2{font-size:30px;margin-bottom:12px}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot{font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+.modal{position:fixed;inset:0;background:rgba(20,5,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:16px;padding:20px;max-width:560px;width:100%;display:grid;gap:12px}
+.box h3{margin:0;font-size:20px}
+[hidden]{display:none!important}
+@media(max-width:900px){.wt{grid-template-columns:1fr}.rail{position:sticky;top:61px;z-index:4;display:flex;overflow-x:auto;gap:6px;padding:6px 0;background:var(--bg);scroll-snap-type:x proximity}.rl{flex:0 0 auto;min-width:150px;scroll-snap-align:start}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.palms{opacity:.35}.lanes{grid-template-columns:1fr}}
+@media(max-width:600px){.save{margin-left:0;width:100%}.st{padding:10px}.vt{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.pb i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <svg class="palms" viewBox="0 0 560 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <g id="palm"><path d="M0 0 C6 -60 4 -140 18 -230" stroke="#5a0f37" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g fill="#5a0f37" transform="translate(18 -232)"><path d="M0 0 C-40 -30 -90 -20 -120 10 C-80 -5 -40 0 0 0Z"/><path d="M0 0 C40 -34 95 -26 124 8 C84 -8 42 -2 0 0Z"/><path d="M0 0 C-20 -50 -60 -70 -96 -66 C-56 -50 -26 -30 0 0Z"/><path d="M0 0 C22 -52 64 -72 100 -64 C60 -48 28 -28 0 0Z"/><path d="M0 0 C-30 10 -70 40 -80 78 C-56 44 -28 22 0 0Z"/><path d="M0 0 C30 12 66 44 72 80 C50 46 26 22 0 0Z"/></g></g>
+    </defs>
+    <circle cx="380" cy="250" r="120" fill="#ffd23f" opacity=".55"/>
+    <rect x="0" y="330" width="560" height="70" fill="#5a0f37" opacity=".35"/>
+    <use href="#palm" transform="translate(300 400) scale(1.05)"/>
+    <use href="#palm" transform="translate(470 400) scale(.8) rotate(6)"/>
+    <use href="#palm" transform="translate(200 410) scale(.6) rotate(-8)" opacity=".7"/>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>GTA 6 100% walkthrough and tracker</h1>
+        <p class="sub">A step-by-step route through the whole game for a first-time player. Every mission is explained without spoilers, every missable is flagged before it closes, and every underlined word or name can be hovered or tapped for a plain-English definition.</p>
+        <div class="cont"><button id="next">Next step <span id="nextT"></span></button><button class="ghost" data-v="start">New to GTA? Start here</button></div>
+      </div>
+      <div class="score">
+        <div class="big" id="pct">0%</div>
+        <div class="meta"><span id="doneTxt">0 of 35 requirements done</span><span id="wTxt">0 walkthrough steps done</span><small>100% estimate counts each requirement equally. The game may weigh them differently.</small></div>
+      </div>
+    </div>
+    <div class="road" aria-label="100% requirements, one segment each">
+      <div class="lanes" id="lanes"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="views" aria-label="Views">
+  <div class="wrap">
+    <button class="vt" data-v="start">Start here</button>
+    <button class="vt" data-v="walkthrough">Walkthrough<b id="vtW"></b></button>
+    <button class="vt" data-v="missables">Missables<b id="vtM"></b></button>
+    <button class="vt" data-v="checklist">100% checklist<b id="vtC"></b></button>
+    <button class="vt" data-v="glossary">Glossary<b id="vtG"></b></button>
+    <button class="save" id="save" type="button">Saved on this phone</button>
+  </div>
+</nav>
+
+<main class="band">
+  <div class="wrap">
+    <section id="vStart" hidden>
+      <h2 class="vh">New to GTA? Read this first</h2>
+      <p class="intro">Grand Theft Auto is an open-world crime game: you go wherever you like, and the story moves forward when you choose to start the next mission. These cards cover what the game assumes you already know. Hover or tap any underlined word for more.</p>
+      <div class="prim" id="prim"></div>
+    </section>
+    <section id="vWalk" hidden>
+      <div class="tools">
+        <input class="search" id="wq" type="search" placeholder="Search missions, people, places, trophies" aria-label="Search walkthrough">
+        <select id="wf" aria-label="Show"><option value="all">All steps</option><option value="m">Story missions</option><option value="o">Side jobs</option><option value="x">Missables</option><option value="u">Unlocks and reminders</option><option value="s">Saves</option></select>
+        <label class="tog"><input type="checkbox" id="hide">Hide finished</label>
+      </div>
+      <div class="wt"><nav class="rail" id="rail" aria-label="Chapters"></nav><div id="walk"></div></div>
+    </section>
+    <section id="vMiss" hidden>
+      <h2 class="vh">Everything you can miss</h2>
+      <p class="intro">Nothing on the 100% list is missable. These steps close for good, run on a timer, are locked to one character, or depend on your ending. Ticking one here also ticks it in the walkthrough.</p>
+      <div class="steps" id="miss"></div>
+    </section>
+    <section id="vCheck" hidden>
+      <div class="tools">
+        <div class="chips" id="tabs" role="group" aria-label="Group"></div>
+        <div class="chips" id="stat" role="group" aria-label="Status"></div>
+        <input class="search" id="q" type="search" placeholder="Search requirements or tips" aria-label="Search checklist">
+        <select id="sort" aria-label="Sort"><option value="list">In-game order</option><option value="close">Closest to done</option><option value="far">Most left to do</option></select>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section id="vGloss" hidden>
+      <h2 class="vh">Glossary: people, places and terms</h2>
+      <p class="intro">Everyone and everything the walkthrough mentions. People are described only as you first meet them, so there are no story spoilers. Each entry links to where it first comes up and to every step that mentions it.</p>
+      <div class="tools">
+        <input class="search" id="gq" type="search" placeholder="Search the glossary" aria-label="Search glossary">
+        <div class="chips" id="gk" role="group" aria-label="Kind"></div>
+      </div>
+      <div id="gloss"></div>
+    </section>
+  </div>
+</main>
+
+<section class="band alt">
+  <div class="wrap cols">
+    <div>
+      <h2>House rules</h2>
+      <ul class="plain">
+        <li>The game has no mission replay, so manual saves are your only undo. This guide reminds you when to save.</li>
+        <li>Add this page to your home screen to use it like an app. It works with no signal.</li>
+        <li>Some missions open at the same time, so your order may differ a little. Character tags (Jason, Lucia, Both) come from published mission lists and are left off where no source names one.</li>
+        <li>Button prompts are for PS5. On Xbox, R1 is RB, L1 is LB, Triangle is Y and Circle is B.</li>
+        <li>Descriptions are deliberately vague about the plot. They tell you what you'll be doing, not what happens.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Your progress</h2>
+      <p class="foot">Every tick saves on this phone instantly and works offline. Turn on automatic backup and each change is also copied to a secret file in your GitHub account, which restores on any phone or computer.</p>
+      <div class="row">
+        <button class="btn go" id="syOpen">Automatic backup</button>
+        <button class="btn" id="fileOut">Save backup file</button>
+        <button class="btn" id="fileIn">Restore from file</button>
+        <button class="btn" id="exp">Copy as text</button>
+        <button class="btn" id="imp">Paste text</button>
+        <button class="btn" id="rst">Reset all</button>
+      </div>
+      <input type="file" id="rf" accept="application/json,.json,text/plain" hidden>
+      <p class="foot" style="margin-top:16px">Built from <a href="https://www.powerpyx.com/gta-6-100-completion-checklist/">PowerPyx</a>, <a href="https://alcasthq.com/?p=87576">AlcastHQ</a>, <a href="https://timesaver.gg/tools/gta-6/completion">Timesaver</a>, <a href="https://stealthygaming.com/gta-6-missions/">Stealthy Gaming</a>, <a href="https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/">KeenGamer</a>, <a href="https://www.redbull.com/au-en/gta-6-beginners-guide">Red Bull</a>, <a href="https://gamertweak.com/main-story-missions-gta-6/">GamerTweak</a> and <a href="https://bloxodes.com/articles/gta-6-missable-trophies-and-missions">Bloxodes</a>, with IGN's 100% guide as the model. Unofficial fan tracker.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tip-pop" id="pop" role="tooltip"></div>
+<div class="modal" id="sync" role="dialog" aria-modal="true" aria-labelledby="syH">
+  <div class="box">
+    <h3 id="syH">Automatic backup to GitHub</h3>
+    <p class="tip" id="syState"></p>
+    <div id="sySetup">
+      <ol>
+        <li>Open <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=GTA%206%20tracker" target="_blank" rel="noopener">GitHub's new token page</a> and sign in. The name and the <b>gist</b> permission are filled in for you.</li>
+        <li>Pick an expiration (choose No expiration if you don't want to redo this), then press Generate token at the bottom.</li>
+        <li>Copy the token (it starts with ghp_) and paste it here.</li>
+      </ol>
+      <p class="tip" style="margin-top:8px">The token can only read and write your gists, nothing else in your account, and it stays on this device. The backup is a secret gist: it isn't listed or searchable, and it only holds your ticks, counters and notes.</p>
+      <input type="password" id="syTok" autocomplete="off" placeholder="ghp_…" aria-label="GitHub token" style="margin-top:10px">
+    </div>
+    <p class="msg" id="syMsg" role="status"></p>
+    <div class="row" id="syBtns"></div>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h3 id="mt">Back up</h3>
+    <p class="tip" id="mp"></p>
+    <textarea id="mx" rows="6" aria-label="Backup data"></textarea>
+    <div class="row" id="mb"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= GLOSSARY =================
+   [key, kind, term, aliases (|), definition, first-step title]  kinds: person, place, term, app, activity */
+const GL=[
+// people
+['jason','person','Jason Duval','Jason','One of the two playable leads. You play as him for most of Chapter 1, doing odd jobs around the Leonida Keys for his boss Brian.','Gone Fishing'],
+['lucia','person','Lucia Caminos','Lucia','The other playable lead. She starts the game inside Leonida Penitentiary and is released early. You play her briefly at the end of Chapter 1, lead with her in Chapter 2, and can switch to her freely after Coffee Break.','Prologue'],
+['cal','person','Cal Hampton','Cal',"Jason's friend and fellow worker for Brian. Paranoid and full of conspiracy theories. Later he runs a fishing challenge you can beat for a trophy.",'Gone Fishing'],
+['brian','person','Brian Heder','Brian|Heders',"Jason's boss and landlord in the Keys. He runs legitimate-looking businesses with a criminal side and sends Jason on rent collections and smuggling runs.",'Gone Fishing'],
+['lorrie','person','Lorrie Heder','Lorrie|Lori',"Brian's wife. She comes along on some of his business.",'Swamped'],
+['donnie','person','Donnie','Donnie',"A pilot who works for Brian. His plane drops the packages Jason collects in the first mission.",'Gone Fishing'],
+['kenton','person','Kenton','Kenton',"A treasure hunter around Key Lento. His dive sites fill two 100% requirements: Kenton Sets and Underwater Discoveries. He is only around in Chapters 1 to 3.",'Island Dreams'],
+['shirley','person','Shirley','Shirley',"Jason's neighbour in the Keys. She gives two small favours that disappear when Chapter 1's story moves on.","Get Shirley's Rum"],
+['peggy','person','Peggy','Peggy',"Another neighbour. Her driveway holds the scooter in Shirley's second favour.",'Steal the Scooter'],
+['joey','person','Joey','Joey',"A mechanic in the Keys who fixes Jason's truck.",'Just a Scratch'],
+['mandy','person','Mandy','Mandy',"One of Brian's tenants.",'Pipework'],
+['arnold','person','Arnold','Arnold',"A broker who works with Brian and has stopped answering his phone.",'Hey Arnold!'],
+['mattia','person','Mattia','Mattia',"Someone Lucia meets on her first night out. He has a job for the couple.",'Day Release'],
+['kat','person','Kat','Kat',"Mattia's partner, met on the same night out.",'Day Release'],
+['kingfishers','term','Kingfishers','Kingfishers',"A criminal crew in the Keys that Brian does business with.",'Gone Fishing'],
+['moses','person','Moses','Moses',"A mechanic in the Port Gellhorn area. He gives Lucia a slim jim, buys stolen cars, and is how you register cars to keep.",'Moses'],
+['vicki','person','Vicki','Vicki',"A woman Lucia befriends in Chapter 2.",'Girls\' Trip'],
+['dunk','person','Dunk','Dunk',"Vicki's friend, who can get hold of painkillers. Later he offers robbery tips as a side strand.",'Girls\' Trip'],
+['billy','person','Billy','Billy',"A biker who runs races at the Thrillbilly Mud Club. His side strand ends with the Lone Rider trophy.",'Billy: Thrillbillies'],
+['bret','person','Bret Vogel','Bret',"A hunter who gives Jason 15 hunting requests called target decks. All 15 are required for 100%.",'Bret: Veteran Hunted'],
+['kyle','person','Kyle','Kyle',"A stranger with a side strand that starts at McKittrick Farm. It counts for the Strangers & Freaks trophy.",'Kyle: McKittrick Farm'],
+['kirk','person','Kirk','Kirk',"A Skunk Ape hunter. His night-time side strand counts for the Strangers & Freaks trophy.",'Kirk: Search for the Skunk Ape'],
+['merle','person','Dr. Merle','Dr. Merle|Merle',"A stranger whose one-mission strand can be done in any chapter. It counts for the Strangers & Freaks trophy.",'Dr. Merle and Freddie'],
+['freddie','person','Freddie','Freddie',"A stranger whose one-mission strand can be done in any chapter. It counts for the Strangers & Freaks trophy.",'Dr. Merle and Freddie'],
+['dolores','person','Dolores','Dolores',"Jason's pet snake. Feeding her gives a small Focus boost.",'Gone Fishing'],
+['dreqan','person',"Dre'Quan Priest","Dre'Quan","A music mogul in Vice City who manages the Real Dimez. He is one of your main employers in Chapters 3 and 4.",'Welcome to Vice City'],
+['boobie','person','Boobie Ike','Boobie',"A Vice City legend with a lot of business interests. He gives the couple a place to stay when they arrive.",'Welcome to Vice City'],
+['dimez','person','Real Dimez','Real Dimez|Dimez|Bae-Luxe|Roxy',"A rap duo, Bae-Luxe and Roxy, managed by Dre'Quan.",'Top Billing'],
+['dwnply','person','DWNPLY','DWNPLY',"A rival act to the Real Dimez.",'Top Billing'],
+['mia','person','Mia','Mia',"A contact Lucia works with on property deals in Vice City.",'Mami Knows Best'],
+['tyrone','person','Tyrone','Tyrone',"A Vice City contact who works with Jason. He also acts as a fence for narcotics. His side strand is about the Kitty Litter drug.",'Here, Kitty Kitty'],
+['yasmani','person','Yasmani','Yasmani',"A buyer of stolen goods in Little Cuba. He becomes a fence and pays well for jewelry and marked bills. His jobs unlock jewelry store robberies.",'Boobie Time'],
+['randy','person','Randy Kozlov','Randy',"A car fence with a wish list of high-end cars. He pays the most for clean sports cars, so he's the quickest route to the Vehicles Fenced target.",'Car Service'],
+['raul','person','Raul Bautista','Raul',"A veteran bank robber who brings the couple into his crew for bigger jobs.",'First Impressions'],
+['nicole','person','Nicole Park','Nicole',"A security expert you recruit for Raul's crew.",'Security Expert'],
+['abe','person','Abe Gonzalez','Abe|Abraham Gonzalez',"A lawyer you hire in Chapter 4. Two story steps ask you to pay his fee, so keep cash on hand.",'Lawyer Up'],
+['valentina','person','Valentina','Valentina',"A contact who sets up your first meeting with Abe.",'Ocean Beach'],
+['nate','person','Nate','Nate',"A gym regular Lucia gets close to during the Chapter 4 heist prep.",'Making Gainz'],
+['kordell','person','Kordell Grant','Kordell',"Leader of a crew that matters to the Chapter 4 airport job.",'Heavy Lifting'],
+['karim','person','Karim','Karim',"A tech contact who helps with surveillance and hacking.",'Too Much Baggage'],
+['andres','person','Andrés de León','Andrés|Andres',"A wealthy client the couple provide security for. Rafa is his son.",'Party Hard'],
+['royce','person','Royce Jones','Royce',"The owner of the VYB nightclub.",'Watch It'],
+['mendez','person','Mendez','Mendez',"A police officer who keeps turning up in the couple's business.",'Bricked Up'],
+['yago','person','Yago','Yago',"A street racer whose strand counts for the Strangers & Freaks trophy. One of his missions is timed.",'Yago: Join a Street Race'],
+['santiago','person','Santiago','Santiago',"The person you talk to to start Race Against Yago.",'Race Against Yago (hourglass)'],
+['andy','person','Andy','Andy',"A Lucia-only side strand that starts in Chapter 3 and ends with the Road to Rehabilitation trophy.",'New contacts in Vice City'],
+['pete','person','Pilot Pete','Pilot Pete|Pete',"A pilot with a Jason-only side strand of delivery runs. It counts for the Strangers & Freaks trophy.",'Pilot Pete strand'],
+['eddie','person','Eddie Acosta','Eddie Acosta|Eddie',"Throws a party you can attend in Chapter 4.",'Chapter 4 side jobs'],
+['shayna','person','Shayna','Shayna',"The person Lucia picks up in the timed side mission This Is a Free Call From….",'This Is a Free Call From… (hourglass)'],
+['papa','person','Papa Audacity','Papa Audacity',"A stunt performer whose side mission, The Unknown Stuntman, appears in Chapter 3.",'New contacts in Vice City'],
+// places
+['leonida','place','Leonida','Leonida',"The fictional US state the game is set in, based on Florida. Its six regions are Vice City, the Leonida Keys, the Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.",''],
+['vicecity','place','Vice City','Vice City',"Leonida's big city, based on Miami. The story moves here in Chapter 3.",'Welcome to Vice City'],
+['keys','place','Leonida Keys','Leonida Keys|Keys',"A chain of tropical islands in the south, based on the Florida Keys. Chapter 1 happens here.",'Gone Fishing'],
+['keylento','place','Key Lento','Key Lento',"The island where Jason lives at the start. Do the local side content before the end of Chapter 1, because coming back later is a long trip.",'Gone Fishing'],
+['hamlet','place','Hamlet','Hamlet',"A town in the Keys with a police impound lot.",'Unwanted Attention'],
+['grassrivers','place','Grassrivers','Grassrivers',"Leonida's huge swamp, based on the Everglades. Full of gators and flamingos.",'Clean Up After Donnie'],
+['gellhorn','place','Port Gellhorn','Port Gellhorn',"A rundown Gulf Coast town of cheap motels and empty strip malls, based on the Florida Panhandle. Chapter 2's base.","What's in the Bag?"],
+['ambrosia','place','Ambrosia','Ambrosia',"A region by Lake Leonida, dominated by a sugar refinery.",''],
+['kalaga','place','Mount Kalaga National Park','Mount Kalaga',"Wilderness along the northern edge of the map.",''],
+['littlecuba','place','Little Cuba','Little Cuba',"A Vice City neighbourhood. Yasmani is based here, and its Payday Loans store is part of a trophy.",'Boobie Time'],
+['oceanbeach','place','Ocean Beach','Ocean Beach',"Vice City's beachfront. Chapter 4 starts here.",'Ocean Beach'],
+['mudclub','place','Thrillbilly Mud Club','Thrillbilly Mud Club|Mud Club',"Billy's off-road racing spot.",'Billy: Thrillbillies'],
+['ammunation','place','Ammu-Nation','Ammu-Nation',"The gun store chain. Weapons you buy come back to you after death or arrest through the weapon locker at any Ammu-Nation. Expanded stores sell heavy weapons.",'Gear Up'],
+['paynspray','place',"Pay 'n' Spray","Pay 'n' Spray|Pay 'N' Spray","A garage that repaints cars, which helps lose the police. It also registers stolen cars so you can keep them, and buys cars to fence.",'Unwanted Attention'],
+['rustyanchor','place','Rusty Anchor','Rusty Anchor',"A bar on Key Lento.",'Coming Home'],
+['vyb','place','VYB','VYB',"A Vice City nightclub owned by Royce Jones.",'Watch It'],
+['topfun','place','Top Fun','Top Fun',"The brand behind the 14 drone time trial locations.",''],
+['penitentiary','place','Leonida Penitentiary','Leonida Penitentiary',"The prison where Lucia starts the game.",'Prologue'],
+// core terms
+['story','term','Story mission','story mission|story missions|main mission|main missions',"A required mission that moves the plot forward. Shown on the map with a pink icon and black letters. There are about 90 main ones in five chapters, plus short story tasks.",''],
+['optional','term','Optional mission','optional mission|optional missions|side job|side jobs|side mission|side missions',"A mission you don't have to do. Shown with a purple icon, or a black icon with pink letters. Many vanish as the story moves on, so do them when they appear.",''],
+['hourglass','term','Hourglass mission','hourglass',"An optional mission with an hourglass icon. It fails if you wait too long, so start it as soon as it appears.",''],
+['sandf','term','Strangers & Freaks','Strangers & Freaks|strand|strands',"Side mission chains (strands) from odd characters around the state. Finishing 8 strands earns a Silver trophy. They don't count toward 100%.",''],
+['chapter','term','Chapter','chapters',"The story is split into a Prologue and five chapters. Each one moves you to a new area and opens new activities.",''],
+['hundred','term','100% Completion','100% Completion|100% list|100% checklist',"The game's own list of 35 requirements, found under Progress › Stats › 100% Completion after the credits. Reaching it earns the A Long Road trophy.",''],
+['trophy','term','Trophy','trophy|trophies|achievement|achievements',"A badge the console awards for a feat. GTA 6 has 55. Earning all of them unlocks the Platinum, Vice Got a Price!",''],
+['missable','term','Missable','missable|missables',"Something you can lose for good if the story moves past it. This guide flags each one in pink.",''],
+['save','term','Manual save','manual save|manual saves|save slot|save slots',"A save you make yourself. You have 15 slots plus one autosave. With no mission replay, saves are your only undo.",''],
+['cheat','term','Cheat code','cheat|cheats|cheat code',"Button codes that spawn weapons or change the world. Entering one switches off trophies and saving for that session.",''],
+['switch','term','Character switching','switching|switch between',"Swapping control between Jason and Lucia. It unlocks after Coffee Break. The other character usually waits near your current base.",'Coffee Break'],
+// police
+['wanted','term','Wanted level','wanted level|wanted stars|stars|star',"How hard the police are hunting you, from 1 to 6 stars. Hollow stars mean police are searching, solid white means they know who you are, flashing means they have spotted you, and red is the highest alert.",''],
+['heat','term','Heat icons','heat icons|heat',"Small icons under your stars showing what police know: your face, outfit, weapon, vehicle, camera footage, or that you're a pair. Change or remove each one to make yourself harder to find.",''],
+['profile','term','Criminal Profile','Criminal Profile',"A long-term record of how violent each character is, separate from the wanted level. The tiers are Professional, Hardened, Violent, Psycho and Irredeemable. It changes how police and the game treat you.",''],
+['irredeemable','term','Irredeemable','Irredeemable',"The worst Criminal Profile tier. You reach it by staying Psycho too long, and it is permanent for that character. Police become far more aggressive.",''],
+['psycho','term','Psycho','Psycho',"The second-worst Criminal Profile tier, reached by killing lots of police, helpless people or animals (hunting doesn't count). You can no longer surrender, and cops shoot on sight.",''],
+// survival
+['focus','term','Focus Mode','Focus Mode|Focus|Combat Focus',"Click both sticks. In a gunfight it slows time so you can aim. Outside combat it highlights enemies in red, cash in green and useful items in yellow, and shows which doors are alarmed (red) or safe (white).",''],
+['stats','term','Health, Stamina and Focus','Health|Stamina',"Your three stats. Lifting weights raises Health, cardio raises Stamina, and calm activities like fishing or pool raise Focus. Eating, sleeping and showering give short-term boosts.",''],
+['zombix','term','Zombix','Zombix',"A healing item. Convenience stores sell it, but it isn't on the shelf, so ask the clerk.",''],
+// money
+['fence','term','Fence','fence|fences|fenced|fencing',"Someone who buys stolen goods for cash. Loot comes in three kinds: narcotics, jewelry and marked bills. Different fences pay better for different kinds.",''],
+['narcotics','term','Narcotics','narcotics|drugs',"Drugs you take from gang operations or cocaine flamingos. Sell them to a fence; Tyrone pays well.",''],
+['bills','term','Marked bills','marked bills',"Traceable cash from banks and payday loans. It has to go through a fence before you can spend it. Yasmani pays well.",''],
+['bags','term','Loot bags','loot bags|bags',"Each character carries two bags of loot. A car trunk holds several, a van or truck up to eight, a motorbike none. You lose bags you're carrying if you die.",''],
+['handoff','term','Duo handoff','handoff',"In a two-person robbery, press Right on the D-pad then Circle to pass your bags to your partner, who sells them while you deal with the police.",''],
+['buckme','app','BuckMe','BuckMe|Buck Me',"Your banking app, unlocked in the Chapter 1 mission Buck Me. Deposit at an ATM; you can't deposit from the phone. Banked money is safe when you die.",'Buck Me'],
+['atm','term','ATM','ATM|ATMs',"The only way to deposit cash into BuckMe. Stop at one before anything risky.",''],
+['floorboards','term','Loose floorboards','floorboards',"A hiding spot in Jason's bedroom. Stash cash here before you unlock BuckMe.",''],
+['savings','term','Family Savings','Family Savings',"A savings pot that survives the end of Chapter 1. Pocket cash and the Key Lento house don't, so put at least $5,000 in before Tourist Trap.",''],
+['garage','term','Garage','garage|garages',"A property that stores cars for free, holds your weapon loadout and lets you drop off goods. Bought in the Vice City Real Estate app. All 8 earns Little Boxes.",'Daily Driver'],
+// cars
+['waink','app','WAiNK','WAiNK|Waink',"A phone camera app. Hold Up on the D-pad, then R1, to scan. Scanning cars shows their locks, alarms and trackers and counts toward Base Model Vehicles. Scanning landmarks and art counts toward WAiNK Locations.",''],
+['tracker','term','Tracker','tracker|trackers',"A device in some cars. A standard tracker stops you modifying the car until it's registered. An advanced tracker tells police where you are unless you keep driving fast.",''],
+['alarm','term','Car alarm','alarm|alarms',"Breaking a window on an alarmed car alerts people nearby. A slim jim opens it quietly.",''],
+['slimjim','term','Slim jim','slim jim',"A tool from Moses that opens car locks without breaking windows or setting off alarms.",'Moses'],
+['hotwire','term','Hotwire','hotwire|hotwired',"Starting a car without its key. Works on most cars; high-end keyless ones need the key cloner.",''],
+['cloner','term','Key Cloner','key cloner|Key Cloner',"A Chapter 3 tool that lets you steal high-end cars with electronic keys.","Clonin' Keys, Makin' GS"],
+['register','term','Register a car','register|registering|registered',"Pay to keep a stolen car as your own, at Moses or a Pay 'n' Spray. Cheaper cars cost less. Registered cars can be summoned with Scooter Bros.",'Moses'],
+['scooter','app','Scooter Bros','Scooter Bros',"An app that delivers, repairs and gets your registered cars out of impound. Registering 10 cars through it earns On the Spot.",'Moses'],
+['realestate','app','Vice City Real Estate','Vice City Real Estate',"The app for buying garages. It opens after Daily Driver.",'Daily Driver'],
+['rydeme','app','RydeMe','RydeMe|Paradise Taxi',"Call a ride to a marked spot. Pay an extra $100 to skip the drive. The game has no other fast travel.",''],
+['ganado','term','Ganado','Ganado',"Jason's truck.",'Just a Scratch'],
+['basemodel','term','Base model vehicle','base model|base-model',"An ordinary car of a given model found in traffic. These count for the Discovery requirement. Standout vehicles parked in fixed spots don't.",''],
+// robberies
+['stickup','activity','Stick up','stick up|stick ups|Stick Ups',"Robbing the register at a convenience store, fast food place or liquor store. You need 50 of 91.",''],
+['smash','activity',"Smash 'N' Grab","Smash 'N' Grab|Smash 'N' Grabs","Robbing a pawn shop or jewelry store, back-room safe included. Pawn shops open after Coffee Break, jewelers after Yasmani's Jewelry Jobs.",''],
+['bankjob','activity','Bank job','bank job|bank jobs|small banks|banks',"Robbing one of the 22 small banks: both the cash drawer and the safe. Needs the Dye Pack Jammer from Credit Check.",'Credit Check'],
+['payday','activity','Payday loans','payday loan|payday loans|Payday Loans',"Robbing one of the 7 payday loan stores: counter cash first, then the back-room safe.",'Credit Check'],
+['vault','activity','Bank vault','vault|vaults',"The big prize at the 8 large banks. Tail an armored truck in and wait for the vault to open. Unlocks late in Chapter 4.","That's Where the Money Is…"],
+['truck','activity','Armored truck','armored truck|armored trucks|security van',"A cash truck you can rob or follow to a large bank's vault.",''],
+['gangop','activity','Gang operation','gang operation|gang operations|gang ops|illegal operation',"A gang hideout (yellow icon) full of loot. Clearing it means taking every key valuable, cash and drugs included. All 39 are needed.",''],
+['keyval','term','Key valuables','key valuables',"The specific items a gang operation counts. Hover the map icon to see which are left.",''],
+['dyepack','term','Dye pack','dye pack|dye packs',"A trap hidden in bank cash that explodes and ruins it. The Dye Pack Jammer stops it.",''],
+['jammer','term','Dye Pack Jammer','Dye Pack Jammer',"Tool from Credit Check that disables dye packs, which makes banks and payday loans worth robbing.",'Credit Check'],
+['snapgun','term','Snap Gun','Snap Gun',"Lock-picking tool from Yasmani's Jewelry Jobs. Opens store back doors without setting off the alarm.","Yasmani's Jewelry Jobs"],
+['safecode','term','Safe codes','safe code|safe codes|safes',"Codes for back-room safes change every time. Find them with Focus on notes, screens or guards nearby. Some safes can be picked or blown open.",''],
+['security','term','Security level','security level',"Each store's map entry shows its security level and likely take. Low security is fine solo; bring your partner for medium or high.",''],
+// activities and collectibles
+['kentonsets','activity','Kenton sets','Kenton sets|Kenton Sets|dive sites|dives',"Kenton's treasure-diving jobs. You need 5 of 7.",'Island Dreams'],
+['wrecks','activity','Underwater discoveries','Underwater Discoveries|shipwrecks|shipwreck',"The 33 sunken wrecks in Kenton's questline. All are needed. The metal detector helps; watch for sharks.",'Island Dreams'],
+['flamingo','activity','Cocaine flamingos','cocaine flamingos|flamingos|flamingo',"Fake flamingos stuffed with drugs. Shoot only the ones with black-and-white beaks. You need 100 of 125.",''],
+['meditate','activity','Meditation spots','meditation|meditate|meditation spots',"Quiet spots where you can meditate. Each counts once for Jason and once for Lucia. The very first one, with Lucia on the balcony, is missable.",'Balcony meditation with Lucia'],
+['cards','activity','Collectible cards','card sets|collectible card sets|cards',"480 cards in 18 sets. You need 15 complete sets.",''],
+['mags','activity','Magazines, books and comics','magazines|magazine|books|comics|book swaps',"Readable collectibles, including 7 book swaps. You need 30 of 34. Some are only in Jason's house during Chapter 1.",''],
+['styles','activity','Discovered styles','Discovered Styles|tattoo magazines|luxury watches',"Tattoo designs (from tattoo magazines scanned with WAiNK) and 34 luxury watches, mostly found at gang operations.",''],
+['races','activity','Races','races|race|street race',"Blue race icons on the map. You need to win 30 different ones.",''],
+['range','activity','Shooting ranges','shooting range|shooting ranges|ranges',"Target courses where gold medals are required: all 42. Buy the $5 waiver at each range first.",''],
+['drone','activity','Drone time trials','drone time trials|drone races|drone trials',"14 Top Fun locations with 3 trials each. Beat par on the first two and finish the third.",''],
+['stunts','activity','Stunts','stunts|stunt jumps|under-bridge|knife flights|BASE jumps',"Stunt jumps, flying under bridges, knife flights (flying a plane sideways through gaps) and BASE jumps. You need 300 of 397.",''],
+['challenges','activity','Challenges','challenges|Challenges',"80 miscellaneous feats tracked in the menu. You need 70, so skip the hardest.",''],
+['decks','activity','Target decks',"target decks|Bret's decks","Bret's 15 hunting requests. All are required, and only Jason can do them.",'Bret: Veteran Hunted'],
+['tasks','activity','Optional tasks','Optional Tasks|optional tasks',"A running count of small optional jobs: car deliveries, meditation, fishing with Cal, stranger missions and more. You need 100.",''],
+['playlists','activity','Unique playlists','playlists|posters',"Two radio playlists unlocked by scanning certain posters with WAiNK.",''],
+['fitness','app','Fitness app','fitness app|fitness ring|workout',"Each character's phone app for training. Gains count once per in-game day: close the ring, then eat a protein bar or shake.",''],
+['reminders','app','Reminders tab','reminders tab',"A phone tab listing people to call back and activities you haven't tried yet.",'']
+];
+const KIND1={person:'Person',place:'Place',term:'Game term',app:'App or tool',activity:'Activity'};
+const KINDS={person:'People',place:'Places',term:'Game terms',app:'Apps and tools',activity:'Activities and collectibles'};
+const GM={};GL.forEach(g=>{GM[g[0]]={k:g[0],kind:g[1],term:g[2],al:g[3].split('|'),def:g[4],first:g[5]}});
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const AM={};const ALL=[];
+GL.forEach(g=>g[3].split('|').forEach(a=>{const l=a.toLowerCase();if(!AM[l]){AM[l]=g[0];ALL.push(a)}}));
+ALL.sort((a,b)=>b.length-a.length);
+const RX=new RegExp('(?<![A-Za-z0-9])('+ALL.map(escRe).join('|')+')(?![A-Za-z0-9])','gi');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function link(text,exclude){
+  if(!text)return'';const used=new Set();let out='',last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(text))){const key=AM[m[0].toLowerCase()];out+=esc(text.slice(last,m.index));
+    if(key&&key!==exclude&&!used.has(key)){used.add(key);out+='<button type="button" class="gl'+(GM[key].kind==='person'?' person':'')+'" data-gl="'+key+'">'+esc(m[0])+'</button>'}else out+=esc(m[0]);
+    last=m.index+m[0].length}
+  return out+esc(text.slice(last));
+}
+function keysIn(text){const s=new Set();let m;RX.lastIndex=0;while((m=RX.exec(text||''))){const k=AM[m[0].toLowerCase()];if(k)s.add(k)}return s}
+
+/* ================= 100% REQUIREMENTS ================= */
+const R=[
+['story','Story completion',0,1,1,'b','Finish every main story mission. The 100% list only shows up after the credits.','',true],
+['tasks','Optional tasks',0,100,null,'n','There are well over 200, so this fills up from car deliveries, meditation, fishing with Cal and Strangers & Freaks missions.','',false,true],
+['gang','Gang operations',0,39,39,'n','Loot every key valuable at each yellow icon, cash and drugs included. Hover the map icon to see what is still left.','',true],
+['bank','Bank jobs',0,22,22,'n','Rob both the cash drawer and the safe at every small bank. Needs the Dye Pack Jammer.','Unlocks after Credit Check',true],
+['payday','Payday loan jobs',0,7,7,'n','Threaten the teller, take the counter cash, then crack the back-room safe.','Unlocks after Credit Check',true],
+['smash',"Smash 'N' Grabs",0,34,35,'n','Rob each pawn shop and jewelry store, including the back-room safe. One can be skipped.','Pawn shops after Coffee Break; jewelers after Yasmani',true],
+['stick','Stick ups',0,50,91,'n','Rob the register at any 50 convenience, fast food or liquor stores as you pass them.','',false,true],
+['narc','Narcotics fenced',0,100000,null,'$','Sell drugs from gang operations and cocaine flamingos to any fence.',''],
+['jewel','Jewelry fenced',0,100000,null,'$','Sell jewelry store loot, safes included, to a fence. Yasmani pays well.',"After Yasmani's Jewelry Jobs"],
+['bills','Marked bills fenced',0,250000,null,'$','Comes naturally from banks and payday loans. One large bank alone can pay out around $205k.',''],
+['vault','Vaults hit',0,8,8,'n','Only the 8 large banks have vaults. Follow an armored truck in and wait for the vault to open.',"After That's Where the Money Is…",true],
+['cars','Vehicles fenced',0,200000,null,'$',"Sell to Moses, Pay 'n' Spray or Randy. Randy's wish-list cars pay the most, $35k+ for clean sports cars.",''],
+['kenton','Kenton sets',1,5,7,'n',"Finish five of Kenton's treasure-diving sets around Key Lento. Doing all seven helps Underwater Discoveries.",''],
+['cards','Collectible card sets',1,15,18,'n','Complete any 15 of the 18 sets (480 cards in all).','',false,true],
+['waink','WAiNK locations',1,100,null,'n','Scan landmarks, curiosities and sculptures on foot with WAiNK.','',false,true],
+['under','Underwater discoveries',1,33,33,'n',"Find every shipwreck in Kenton's questline. The metal detector helps.",'',true],
+['mags','Magazines, books & comics',1,30,34,'n',"Unique items only, including the 7 book swaps. Duplicates don't count.",''],
+['medit','Meditation spots',1,15,18,'n','Meditate with both Jason and Lucia at each spot so it counts twice.',''],
+['flam','Cocaine flamingos',1,100,125,'n','Shoot only the flamingos with black-and-white beaks. Their drugs also feed Narcotics fenced.','',false,true],
+['play','Unique playlists',1,2,2,'n','Scan the posters that unlock the two playlists with WAiNK.','',true],
+['style','Discovered styles',1,70,79,'n','Scan tattoo magazines with WAiNK and pick up the 34 luxury watches, mostly found at gang operations.',''],
+['races','Unique races won',1,30,40,'n','Win any 30 races marked with blue icons.',''],
+['rgold','Race challenge gold medals',1,10,13,'n','Pick the 10 easiest race challenges and skip the rest.',''],
+['range','Shooting range gold medals',1,42,42,'n','Buy the $5 waiver at each range, then get gold on every course. The hardest skill check on the list.','',true],
+['vg','Video games played',1,4,4,'n','Just start each one: three console games at home and one arcade machine.','',true],
+['pool','Pool opponents defeated',1,5,7,'n','Beat any five players at bars, taverns and cafes.',''],
+['golf','Mini golf locations',1,2,3,'n','Play a round at any two of the three courses.',''],
+['hoops','Basketball hoops',1,90,100,'n',"Score at 90 different hoops. Repeat shots at one hoop don't count.",'',false,true],
+['drone','Drone time trials',1,42,42,'n','14 Top Fun locations with 3 trials each: beat par on the first two and finish the third.','',true],
+['stunts','Stunts',1,300,397,'n','Mix stunt jumps, under-bridge flights, knife flights and BASE jumps. Under-bridge runs go fastest.','',false,true],
+['chal','Challenges',1,70,80,'n','Save for last and skip the 10 hardest.',''],
+['bret',"Bret's target decks",1,15,15,'n',"Jason only. Complete Bret's hunting requests with clean kills. The only hunting the list needs.",'Unlocks after Coffee Break',true],
+['veh','Base model vehicles scanned',2,200,277,'n',"Scan passing traffic with WAiNK on busy roads in each region. Boats and aircraft count; fixed standout vehicles don't.",'',false,true],
+['wpn','Standard issue weapons',2,50,66,'n','Equip each weapon once. Buy at Ammu-Nation (expanded stock has the heavies) or take them from enemies.',''],
+['animal','Animals studied',2,100,255,'n','Study through binoculars; no hunting needed. Every dog and cat breed, fish and bird counts.','',false,true]
+].map(a=>({id:a[0],name:a[1],g:a[2],need:a[3],total:a[4],t:a[5],tip:a[6],unlock:a[7],all:!!a[8],early:!!a[9]}));
+const G=['Story & tasks','Exploration & activities','Discovery'];
+
+/* ================= START HERE ================= */
+const PRIM=[
+['How a GTA game works',["The world is open. You can drive, explore and cause trouble anywhere, and nothing moves on until you start the next story mission from its map icon.","Story missions use pink icons with black letters. Optional missions use purple icons, or black icons with pink letters. An hourglass means the optional mission is timed.","You play two people, Jason and Lucia. After Coffee Break in Chapter 2 you can switch between them at almost any time.","There is no mission replay, so make manual saves often. This guide tells you when."]],
+['Money: don\'t lose it',["Cash you carry is lost when you die or get arrested. Money in the bank is safe.","Until Buck Me unlocks your bank account (about 1 to 2 hours in), hide cash under the loose floorboards in Jason's bedroom.","After that, deposit at ATMs before anything risky. You can't deposit from your phone.","Robberies are the main income. Stolen goods come as loot bags, which you sell to a fence. You lose bags you're carrying if you die.","Don't grind early. Spend Chapter 1 money on guns and a cheap suppressor instead, and put $5,000 into Family Savings before Tourist Trap."]],
+['Staying alive',["You have three stats: Health (raised by weights), Stamina (raised by running, swimming or biking) and Focus (raised by fishing, pool and other calm activities).","Training counts once per in-game day. Check the fitness app, close the ring, then eat a protein bar or shake.","Eating, sleeping and showering give short-term boosts. Eat before a big mission.","Zombix heals you mid-fight. Ask the clerk at a convenience store for it, because it isn't on the shelf.","Click both sticks for Focus Mode. In a fight it slows time; outside a fight it shows enemies, cash and safe codes through walls."]],
+['The police',["Crimes earn a wanted level of 1 to 6 stars. Police aren't on your minimap. They find you through witnesses and cameras.","Heat icons under the stars show what they know: your face, outfit, weapon, car, camera footage, or that you're a pair. Remove each clue to slip away.","Wear a hat and glasses during a crime and take them off after. Keep a spare outfit in the trunk. Repaint your car at a Pay 'n' Spray.","Holster your gun. At one star you can often just talk to the officer and defuse it.","Crimes at night have fewer witnesses. Splitting up after a job makes you harder to spot."]],
+['Your Criminal Profile',["Separate from the wanted level, each character has a Criminal Profile that tracks how violent they are. The tiers are Professional, Hardened, Violent, Psycho and Irredeemable.","Psycho makes police shoot on sight and stops you surrendering. Staying there too long locks you into Irredeemable, which is permanent.","Avoid needless killing. A yellow hit marker means a target is down but alive; red means dead. Aim at limbs and joints to keep it non-lethal.","The profile doesn't affect trophies or 100%, but it makes the game much harder."]],
+['Stealing and keeping cars',["Before stealing, scan the car with WAiNK (hold Up on the D-pad) to see its locks, alarms and trackers.","Breaking a window on an alarmed car alerts people. A slim jim from Moses opens locks quietly.","An advanced tracker pings the police unless you keep driving fast.","Most cars can be hotwired. High-end keyless cars need the Key Cloner from Chapter 3.","Stolen cars aren't yours until you register them at Moses or a Pay 'n' Spray. Registered cars can be called with Scooter Bros."]],
+['How robberies work',["Check a store's security level and likely take on the map. Low security is fine solo; take your partner to medium or high.","Most stores have a back door. The Snap Gun opens it without the alarm.","Back-room safes have codes that change each time. Look for them with Focus on notes, screens or guards.","Skip banks and payday loans until Chapter 3. Their cash hides dye packs until you get the Dye Pack Jammer.","With two people, use the duo handoff to pass bags to your partner, who sells them while you lose the police."]],
+['Weapons',["Guns you buy at Ammu-Nation come back after death or arrest from the weapon locker at any store. Guns taken from enemies don't, unless they have a gold icon.","You carry two handguns and two long guns. Extras go in the trunk or a locker.","Both characters share purchased guns but have their own attachments.","Buy a suppressor early. Gunshots draw police and gang reinforcements."]],
+['Getting around',["There's no map warp. Call RydeMe (or Paradise Taxi) and pay $100 extra to skip the drive.","Buses and trains run on schedules across the state.","Switching characters is the fastest free way to jump across the map.","Set a waypoint, hold Down on the D-pad and choose auto drive.","On the map, dark blue buildings can be entered. Light blue ones are scenery."]],
+['What 100% really means',["The game keeps its own list of 35 requirements. You can only see it after the story ends, but everything you do along the way counts.","Nothing on it is missable. Most items need only part of a category, so you can skip the hardest.","Two counts fill up passively if you start on day one: scanning cars with WAiNK and studying animals with binoculars.","The trophy for it is A Long Road. Strangers & Freaks and a few odd trophies sit outside the list."]]
+];
+
+/* ================= WALKTHROUGH =================
+   [type, title, character, description, trophy, 100%-ids]  m story · o side job · x missable/timed · u unlock or reminder · s save */
+const C=[
+{n:'Before you start',sub:'Settings and habits',intro:'Do these on day one. The two big Discovery counts fill up passively if you start now.',s:[
+['u','Turn on every notification','','In settings, switch on all progress and collectible notifications, plus Criminal Profile notifications. They tell you when something counts.'],
+['x','Never enter a cheat','','A cheat code switches off trophies and saving for the whole session.'],
+['s','Plan your save slots','','You get 15 manual slots and one autosave. Use about 10 for chapter start and end saves and rotate the other 5.'],
+['u','Scan vehicles as you drive','','Open WAiNK (hold Up, then R1) and scan traffic. Boats and aircraft count. You need 200 different base model vehicles.','','veh'],
+['u','Study animals as you go','','Binoculars: hold L1, press Up to zoom, hold R1 to study. Each dog and cat breed counts on its own. No hunting needed.','','animal'],
+['u','Grab the easy counters in passing','','Rob a stick up, sink a ball in a new hoop or scan a WAiNK landmark whenever one is on your route.','','stick,hoops,waink'],
+['x','Keep your Criminal Profile off Irredeemable','','It is permanent for that character, and police get far more aggressive. Psycho and Irredeemable both make cops shoot on sight.'],
+['x','Start hourglass missions right away','','Optional missions with an hourglass icon fail on a timer.']
+]},
+{n:'Chapter 1',sub:'Just Like Paradise',intro:"Mostly Jason, in the Leonida Keys around Key Lento. Pocket cash doesn't follow you into Chapter 2, and this chapter has the most missables.",s:[
+['m','Prologue','L','You start as Lucia in Leonida Penitentiary. Follow the guard to a counseling session; a playable flashback walks you through the basics of a robbery.'],
+['m','Gone Fishing','J',"Jason's first mission. Steer the boat under Donnie's plane so Cal can grab the dropped packages (slow down near each one), help get Donnie out of a tight spot, then fly back to Brian's marina. Unlocks Jason's house.",'Just Like Paradise'],
+['u','Look around the house','J',"Stash spare cash under the floorboards in Jason's bedroom. Jason has weights outside for daily workouts, and feeding Dolores the snake gives a Focus boost.",'','mags'],
+['m','Gear Up','J','Go to the local Ammu-Nation and buy a long gun. Grab a cheap suppressor while you are there.'],
+['m','Lab Fees','J',"Collect overdue rent from one of Brian's tenants."],
+['m','Just a Scratch','J','Take the Ganado, Jason\'s truck, to Joey to get it fixed.'],
+['m','Unwanted Attention','J',"Go with Cal to the police impound in Hamlet to recover something of Brian's. Shows you how a Pay 'n' Spray helps you lose the police."],
+['x',"Get Shirley's Rum",'J',"Opens once Gear Up, Lab Fees, Just a Scratch and Unwanted Attention are done. Take Shirley's call near her house, buy rum at Three Sheets Liquor and bring it back. Gone for good once Tourist Trap starts.",'','tasks'],
+['x','Steal the Scooter','J',"About a day after the rum, Shirley calls again. Take the scooter from Peggy's driveway and drive it into Shirley's porch. Also gone at Tourist Trap, and it never appears if you skip the rum.",'','tasks'],
+['x',"Pick up the magazines in Jason's house",'J',"Some magazines are only in Jason's house during Chapter 1. You can skip 4 on the 100% list, but grab these while you can.",'','mags'],
+['m','Pipework','J',"Collect rent from Mandy and help with repairs at her place."],
+['m','Hey Arnold!','J',"With Brian and Cal, track down Arnold, a broker who has stopped answering."],
+['m','Island Dreams','J',"A diving job for Kenton that introduces treasure diving and the metal detector."],
+['u',"Start Kenton's dives",'',"Kenton's dive sites get marked now. Do what you can: he leaves after Chapter 1 and is back in Chapters 2 and 3. Watch for sharks.",'','kenton,under'],
+['m','Feng Shui','J',"Help Cal rearrange Jason's house before Lucia moves in."],
+['o','Beat Cal at fishing','','Cal\'s fishing challenge, Catch a Bigger Fish, opens. Beating him earns Baited My Tackle. Fishing also raises Focus and counts toward optional tasks.','Baited My Tackle','tasks'],
+['m','Coming Home','J',"Lucia is out. Welcome her home with a night at the Rusty Anchor."],
+['m','Clean Up After Donnie','J',"Recover a package Donnie dropped out in the Grassrivers."],
+['m','Buck Me','J',"Sets up BuckMe, your bank. From now on, deposit cash at ATMs so you don't lose it when you die."],
+['m','Down to Earth','J',"Fly a smuggling run with Lucia and drop packages at the marked spots on the water."],
+['x','Balcony meditation with Lucia','J','The next morning at the house, talk to Lucia in the kitchen. When she says she is going to meditate and walks to the balcony, follow her, talk to her and choose Accept. This is the only possibly missable trophy step, and it closes when Chapter 1 ends.','Positive Mental Attitude','medit,tasks'],
+['m','Deposit Cash Into BuckMe','','A short story task: deposit money at an ATM.'],
+['m','Save for the Future','','A short story task about saving money. A good time to start filling Family Savings (see the Tourist Trap warning below).'],
+['m','Day Release','B',"Lucia's ankle monitor comes off. A night out introduces Mattia and Kat."],
+['m','Clear Skies','J',"Ride along with Donnie on a job involving a biker group, and get you both out when it turns ugly."],
+['m','Building a Life','','A short story task. Follow the objective in your quest list.'],
+['m','Swamped','J',"Go with Brian and Lorrie to a meeting with the Kingfishers."],
+['m','Don Gone','J',"Head to Donnie's trailer to find out where he has gone."],
+['m',"Donnie's Lost Drugs",'','A short story task. Follow the objective in your quest list.'],
+['m','Recalibration','J',"Take Cal out to lift his spirits, and set up Mattia's job."],
+['o','Chapter 1 errands','',"Pick Up and Drop Off Groceries, Buy Flowers, Buy Lucia a Necklace, Get The Chop, Get Lucia's Clothes, Find the Lost Drugs and Clock Out. Take them as they appear; optional missions drop off the map as the story moves.",'','tasks'],
+['o','Kirk: Search for the Skunk Ape','',"Night only. Kirk's strand starts here but can't finish until Chapter 2. It counts for Strangers & Freaks.",'','tasks'],
+['o','Dr. Merle and Freddie','',"Dr. Merle's The Final Flush (meet at Frank's Waffles) and Freddie's Retest Freddie's Defenses can be done in any chapter. Both count for Strangers & Freaks.",'','tasks'],
+['x','Before Tourist Trap: lock everything in','',"Check off Shirley's two jobs and the balcony meditation. Finish any diving and fishing you want in the Keys. Then put at least $5,000 into Family Savings, because your pocket cash and the Key Lento house are lost when Tourist Trap starts."],
+['s','Manual save before Tourist Trap'],
+['m','Tourist Trap','B',"Pick up a bag from a locker at the Visitor Center, then get away. This is the point of no return for Chapter 1."],
+['m','Home Sweet Home','L',"Play as Lucia back at the house."],
+['m','Discharge Time','B',"As Lucia, go and check on Jason. Ends Chapter 1.",'Paradise Lost'],
+['s','Save: end of Chapter 1']
+]},
+{n:'Chapter 2',sub:'Paradise Lost',intro:'Lucia leads in Port Gellhorn until Coffee Break, the biggest unlock in the game. Money you earn from here on sticks.',s:[
+['s','Save: start of Chapter 2'],
+['m',"What's in the Bag?",'L',"Chapter 2 opens in a Port Gellhorn motel. Take stock of what you got away with."],
+['m','Take Care of Jason','','A short story task as Lucia.'],
+['m','Overnight Charges','','A short story task as Lucia.'],
+['m','Just Moved In','L',"Settle in and buy supplies at a nearby gas station."],
+['m',"Girls' Trip",'L',"A day out for Lucia, where she meets Vicki and Dunk."],
+['m','Moses','L',"Meet the mechanic Moses. He gives Lucia a slim jim and buys stolen cars. Chapter 1 cars weren't saved, but from now on you can register cars to keep."],
+['u','Moses and the Scooter Bros app','',"Steal cars for Moses (and pick up Collect Moses' Gift). Registering 10 cars with Scooter Bros earns On the Spot.",'On the Spot','cars,tasks'],
+['m','New Look','','A short story task. Follow the objective.'],
+['m','How Do I Look?','','A short story task. Follow the objective.'],
+['m','Painkiller Supplier','','A short story task. Follow the objective.'],
+['m','Ambulance Chaser','L',"Get rid of an ambulance, and deal with a surprise along the way."],
+['m','Behind on Payments','','A short story task. Follow the objective.'],
+['m','Slam Dunk','L',"Get the painkillers Jason needs, with Dunk's help."],
+['m','Daily Driver','L',"Steal the car Moses asked for and deliver it."],
+['u','Garages open','','The Vice City Real Estate app goes live. Garages store cars and your loadout. Buying all 8 earns Little Boxes, so start saving.','Little Boxes'],
+['m','Breakfast Run','L',"Jason and Lucia's first job together, which kicks off a run of robberies across rural Leonida.",'Trust'],
+['m','Coffee Break','B',"The couple plan a bigger score to pay for a move to Vice City."],
+['u','Switching and co-op free roam unlock','','You can now switch between Jason and Lucia. Three trophies need both: Hot Together (lose a 4-star wanted level with your partner), Retail Therapy (rob 3 shops in a row together without losing your wanted level) and Personal Best (max strength on both).','Hot Together · Retail Therapy · Personal Best'],
+['u','Meditate with both characters','','Meditation now works with both of them. Each spot counts once for Jason and once for Lucia.','','medit'],
+['u',"Pawn shop Smash 'N' Grabs open",'',"Rob each pawn shop, back-room safe included. Hit Avery Pawn is the optional starter.",'','smash'],
+['o','Bret: Veteran Hunted','J',"Jason only. Opens Bret's 15 target decks, which are all required for 100%. Use clean kills.",'Fair Game','bret,tasks'],
+['o','Billy: Thrillbillies','','Check out the Thrillbilly Mud Club to start Billy\'s strand. Twist Wrist, Smash, Grab comes next. It ends with Hometown Heroes later on.','','tasks,smash'],
+['o','Kyle: McKittrick Farm','','Check Out McKittrick Farm, then Collect Chemicals for Kyle. Kyle counts for Strangers & Freaks.','','tasks'],
+['o','Kirk: finish the Skunk Ape strand','',"Search for Tree Effigies, then Help Kirk Find Mr. Mangrove (night only, Lucia only).",'','tasks'],
+['o','Hit Kingpin Bowling','','A gang operation in a bowling alley. Steal all 3 key valuables for the trophy.',"Let's Go Bowling",'gang'],
+['o','Kenton is back','','Keep working through his dive sites while he is around in Chapters 2 and 3.','','kenton,under'],
+['o','Pick Up a Gun and Impounded Vehicle','','Short optional jobs. Take them before they drop off the map.','','tasks'],
+['m','Prepare for Vice City','','A short story task. Follow the objective.'],
+['m','Afternoon Delight','B',"A robbery at a strip club, with Vicki's help."],
+['m','Checking Out','B',"Fight your way out of the motel and head for Vice City.",'Tits Ass Drug Money'],
+['s','Save: end of Chapter 2']
+]},
+{n:'Chapter 3',sub:'Tits Ass Drug Money',intro:'The longest chapter. Vice City opens up, along with jewelers, banks, payday loans and Randy. It ends with the first big heist.',s:[
+['s','Save: start of Chapter 3'],
+['m','Welcome to Vice City','B',"Arrive in Vice City and meet Dre'Quan and Boobie, who gives you somewhere to stay."],
+['o','New contacts in Vice City','',"Andy's strand (Lucia only, starts with Climbing the Cellerichain and ends with Road to Rehabilitation), Dunk's Robbery Tips, Papa Audacity's The Unknown Stuntman, Get Your Wheels, Kyle's Buddy? and Billy's Mall Rats.",'Road to Rehabilitation','tasks'],
+['o','Yago: Join a Street Race','','Yago counts for Strangers & Freaks. Watch the next steps closely.','','tasks,races'],
+['o','Yago: Bumper to Bumper','J','Jason only.','','tasks'],
+['s','Manual save before Race Against Yago','','Save as soon as Bumper to Bumper ends. The race that follows is timed, so this gives you a retry point if you fail it.'],
+['x','Race Against Yago (hourglass)','',"Right after Bumper to Bumper, a pink optional mission with an hourglass appears in Vice City. Start it at once: talk to Santiago, choose Freeway Run, rent a car and finish the race.",'','tasks,races'],
+['o','Yago: Brother to Brother','J','Jason only. Finishes the Yago strand.','','tasks'],
+['m',"Dealer's Choice",'J',"Jason handles a deal for Boobie."],
+['m','Dubious Provenance','B',"Take something from the bag to an antique store to find out what it is."],
+['m','Mami Knows Best','L',"Lucia meets Mia and starts on a property venture."],
+['m','Here, Kitty Kitty','J',"For Tyrone, Jason goes looking for a man named Charles."],
+['o',"Tyrone: Kitty Litter Labs",'J',"Tyrone's strand opens (Jason only). Its finale, Spin On This, earns Spin On This!",'Spin On This!','tasks'],
+['m','Send Money to Lorena','','A short story task. Follow the objective.'],
+['m','Encrypted Hard Drive','','A short story task. Follow the objective.'],
+['m','Boobie Time','J',"Drive Boobie around his stops. Along the way you meet Yasmani, who buys stolen goods."],
+['m','Meet the Heders','B',"Catch up with Brian and Lorrie, who can introduce you to Raul."],
+['m',"Yasmani's Jewelry Jobs",'',"Hit three jewelry stores, then sell the haul to Yasmani."],
+['u','Jewelry stores, Snap Gun and Yasmani','',"Jewelry store robberies and the Snap Gun unlock, and Yasmani becomes a fence. His ATM jobs, payday loan jobs and Tail the Security Van come later. Rob one store without being spotted for Sneakthief.",'Sneakthief','smash,jewel'],
+['m','Car Service','L',"Lucia steals a car for Raul and meets Randy, who fences cars."],
+['m','Send More Money to Lorena','','A short story task. Follow the objective.'],
+['m','Top Billing','B',"Go with Dre'Quan to a Real Dimez show."],
+['m','First Impressions','B',"Meet Raul and start working with his crew."],
+['m','Crosstown Traffic','B',"Tailing and surveillance work, ending with a job on a boat convoy."],
+['m','Credit Check','B',"Meet Raul's crew at their base and practise on small bank jobs."],
+['u','Small banks and payday loans open','',"You get the Dye Pack Jammer. Rob the drawer and safe at all 22 banks and all 7 payday loans. Marked bills from both feed the $250k fence target (Dime on the Dollar). For Bad Luck, I Guess, rob the Little Cuba Payday Loans as Lucia again and escape on foot.",'Dime on the Dollar · Bad Luck, I Guess','bank,payday,bills'],
+['m',"Clonin' Keys, Makin' GS",'B',"Use the new key cloner to steal the Zorrusso, a high-end car in Ocean Beach, for Randy."],
+['u',"Key Cloner and Randy's wish list",'',"Randy pays best for clean sports cars, which makes his list the quickest route to the $200k vehicle target. Finish it for Supply & Demand.",'Supply & Demand','cars'],
+['m','Ride or Die','J',"A car job for Dre'Quan, with an escape at the end."],
+['m',"Raul's Next Job",'','A short story task. Follow the objective.'],
+['m','Sinfrontera National Bank','B',"Scout the target bank and start planning the heist."],
+['m','Security Expert','B',"Recruit Nicole, a security expert, to Raul's crew."],
+['m','Caught Slipping','B',"Deal with burglars at your place."],
+['m','Heist Planning','','A short story task. Follow the objective.'],
+['m','Company Property','B',"A weapons-shipment job for Brian."],
+['m','Safe Word','B',"Steal a practice safe and drag it back to Raul's base."],
+['m','The Missing Link','L',"Lucia lures a target to Vice City for questioning."],
+['m','Cooties','L',"Help shoot a music video for the Real Dimez."],
+['m','Hidden Charges','B',"Plant explosives to cut the bank's communications."],
+['m','Bricked Up','B',"A pickup job for Boobie with both leads."],
+['m','South Leonida Real Estate','L',"Lucia continues her work with Mia."],
+['s','Manual save before The Cartel Heist'],
+['m','The Cartel Heist','B',"The big bank job with Raul's crew.",'Break the Bank · Vice City, Baby!'],
+['s','Save: end of Chapter 3']
+]},
+{n:'Chapter 4',sub:'Vice City, Baby',intro:"Two fees to pay Abe, and a long build-up to the airport heist with plenty of one-character prep. The big bank vaults open near the end.",s:[
+['s','Save: start of Chapter 4'],
+['u','Bring cash','',"A Pay Abe's Fee step comes soon after Lawyer Up, and some missions stay locked until you have enough money. No guide gives the amount yet, so arrive with a healthy balance."],
+['m','Ocean Beach','B',"Move into your new base in Ocean Beach. Valentina sets up a meeting with a lawyer."],
+['o','Drink a cocktail on Ocean Beach','','A quick trophy while you are here.','In The Beginning…'],
+['s','Manual save when the Free Call mission appears','L','Save the moment This Is a Free Call From… shows up. It is timed, so this gives you a retry point if you fail it.'],
+['x','This Is a Free Call From… (hourglass)','L',"Lucia only and timed. Pick up Shayna as soon as it appears."],
+['m','Another Life','L',"A personal mission for Lucia."],
+['m','Pool Day','','A short story task. Follow the objective.'],
+['m','Company Cars','B',"Pick up high-end cars for the jobs ahead."],
+['m','Lawyer Up','B',"Meet the lawyer Abe Gonzalez."],
+['m','Heavy Lifting','B',"Gather intel on Kordell's crew at a gym."],
+['m','Party Hard','B',"Work security for Andrés at a high-profile opening."],
+['m',"Pay Abe's Fee",'','Pay the lawyer. Have the cash ready.'],
+['m','Photo/Shoot','B',"Join Dre'Quan at a photo shoot that goes sideways."],
+['m','Making Gainz','L',"Lucia trains with Nate to get closer to Kordell's crew."],
+['m','Blood Sweat and Gear','L','Heist prep. Follow the objective.'],
+['m','Too Much Baggage','J',"Jason takes a job as an airport baggage handler and plants bugs for Karim."],
+['m','Watch It','J',"Meet Royce Jones, whose nightclub has a problem only you can fix."],
+['m','Amateur Hour','L',"Lucia helps a contact collect money he is owed."],
+['m','Call Nate','L','A short story task. Follow the objective.'],
+['m','Cash Injections','L',"Lucia helps Nate sell product to earn his trust."],
+['m','Dirty Work','B',"Sow distrust inside Kordell's crew."],
+['m','Nate Will Be in Touch','','A short story task. Follow the objective.'],
+['m','Adventures in Babysitting','J',"Provide security for Andrés at a nightclub."],
+['m',"Rafa's Kidnapping",'J','A short story task. Follow the objective.'],
+['m','Fresh Evidence','J',"Steal blackmail material from a mansion."],
+['m',"Child's Play",'B',"A rescue mission.",'Family Matters'],
+['m','Power Play','L',"Lucia gathers intel for the airport job."],
+['m','Close Surveillance','J',"Jason uses a spy drone to watch targets."],
+['m','Delivery Method','J',"Jason goes undercover to get Lucia the access she needs."],
+['m','Team Building','L',"Lucia joins Kordell's crew at a fight club."],
+['m','Fully Catered','B',"Steal an airport catering truck for the heist."],
+['m','Heist Plans in Place','','A short story task. Follow the objective.'],
+['o','Chapter 4 side jobs','',"It's a Date!, Bad Driver! and Attend Eddie Acosta's Party.",'','tasks'],
+['o','Pilot Pete strand','J',"Jason only, and it counts for Strangers & Freaks: The Last Mile (two parts) and Pete's Deliveries. One delivery run pays $20,000 if all seven packages land in time.",'','tasks'],
+['s','Manual save before Headliners'],
+['m','Headliners','B',"Protect the Real Dimez' headline show at VYB.",'DWNFALL'],
+['m','VCIA Takedown','B',"The airport heist.",'Hi-Jacked'],
+['m','Tie Up Loose Ends','','A short story task. Follow the objective.'],
+['m','Call Valentina Back','','A short story task. Follow the objective.'],
+['o',"That's Where the Money Is…",'',"Unlocks the 8 large bank vaults and armored trucks. Tail a security van to a big bank and wait for the vault to open. 5 vaults plus escape earns Maximum Withdrawal; one armored truck earns A Classic Blitz Play.",'Maximum Withdrawal · A Classic Blitz Play','vault,bills'],
+['x','Save in a separate slot before Sunset','',"The last stretch decides your ending, and the ending may limit which character you can play afterwards. Keep this save so you can come back."],
+['m','Sunset','B',"Deal with what the heist left behind."],
+['m','Starting From Zero','',"The chapter's last story beats.",'Top of the World, Ma'],
+['s','Save: end of Chapter 4']
+]},
+{n:'Chapter 5',sub:'Top of the World, Ma',intro:'The short final run. Clear everything character-locked before the last mission.',s:[
+['s','Save: start of Chapter 5'],
+['m','Bird in the Hand','B',"Steal back something the Coast Guard is holding."],
+['m','Taking Liberties','',"Plan your next move."],
+['m','Doggie Bag','',"Track down a shipment, with some unusual help."],
+['m','VC Baby','',"Answer a call for help."],
+['m','Operation Savage Glory','',"Destroy one shipment and recover another.",'Snow Storm'],
+['m','Honest Abe','','A short story task. Follow the objective.'],
+['m','Unfinished Business','','A short story task. Follow the objective.'],
+['m',"Pay Abe's Fee",'','The second fee. Have the cash ready.'],
+['m','Protective Custody','B',"The last stretch before the finale."],
+['x','Before the finale: finish character-locked content','',"Andy's strand (Lucia), Bret's decks, Tyrone and Pilot Pete (Jason), and the co-op trophies Hot Together, Retail Therapy and Personal Best. Your ending may lock one character out.",'','bret'],
+['s','Manual save before The End of the Road'],
+['m','The End of the Road','',"The final mission.",'You Gotta Know When to Get Off'],
+['s','Save: story complete','','Tick the Story completion requirement too.','','story']
+]},
+{n:'After the credits',sub:'Cleanup to 100%',intro:'The 100% list now shows in Progress › Stats › 100% Completion, and everything you did during the story already counts. Expect about 100 more hours.',s:[
+['u','Open the in-game 100% list','','Compare it with the 100% checklist tab here and update your counters.'],
+['u','Finish the fully required sets first','',"Gang operations, all robberies and vaults, underwater discoveries, playlists, shooting ranges, video games, drone trials and Bret's decks need every item.",'','gang,bank,payday,vault,under,play,range,vg,drone,bret'],
+['u','Grind the partial counts','','Stunts (under-bridge flights are quickest), flamingos, hoops, cards, magazines, meditation, races, pool and mini golf.','Cunning Stunts · Earn Cash, Not Kudos','stunts,flam,hoops,cards,mags,medit,races,rgold,pool,golf,style,kenton'],
+['u','Finish Strangers & Freaks','',"8 strands for the trophy. Confirmed to count: Dr. Merle, Freddie, Kirk, Kyle, Yago and Pilot Pete. For the last two, check the trophy counter before and after each strand's final mission.",'Strangers & Freaks','tasks'],
+['u','Challenges last','','You need 70 of 80. Save them for the end and skip the 10 hardest.','One Last Thing','chal'],
+['u','Mop up the odd trophies','',"Explore all of Leonida, steal a military tank, drive the blue Banshee through a showroom window, kick 10 pedestrians off a bike in 60 seconds, 5 kills in one Combat Focus, the UFO easter egg, spend $100k in shops, 500 Criminal Profile actions, one illegal operation per gang, try all 9 activity types, and finish an arcade game.",'The Goodtime State · Challenging Tank · Capital Offense · Treat Yo Self · more']
+]}
+];
+const STEPS=[],seen={};let mc=0;
+C.forEach((ch,ci)=>{ch.items=ch.s.map(a=>{let id=ci+'-'+a[1].toLowerCase().replace(/[^a-z0-9]+/g,'-');while(seen[id])id+='x';seen[id]=1;
+  const it={c:ci,ty:a[0],t:a[1],who:a[2]||'',d:a[3]||'',tr:a[4]||'',req:(a[5]||'').split(',').filter(Boolean),id,n:a[0]==='m'?++mc:0};STEPS.push(it);return it})});
+const SBT={};STEPS.forEach(s=>{if(!SBT[s.t])SBT[s.t]=s});
+const PK=keysIn(PRIM.map(p=>p[1].join(' ')).join(' '));
+GL.forEach(g=>{const e=GM[g[0]];e.firstStep=e.first&&SBT[e.first]?SBT[e.first].id:'';if(e.first&&!e.firstStep)console.warn('missing first',e.k);e.refs=STEPS.filter(s=>keysIn(s.d+' '+s.t).has(e.k)).map(s=>s.id);e.prim=PK.has(e.k)});
+const TL={m:'Story',o:'Side job',x:'Missable',u:'Unlock',s:'Save'};
+const TG={m:'story',o:'optional',x:'missable',s:'save'};
+const WN={J:'Jason',L:'Lucia',B:'Both'};
+const WG={J:'jason',L:'lucia'};
+
+/* ================= STATE ================= */
+const KEY='gta6-100-v1';
+let S={v:{},n:{},w:{},at:0};
+let view={g:-1,st:'all',q:'',sort:'list',v:'',wq:'',wf:'all',hide:false,chap:0,gq:'',gk:'all'};
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt=(r,n)=>r.t==='$'?money(n):Number(n).toLocaleString('en-US');
+const val=r=>Math.max(0,Number(S.v[r.id])||0);
+const frac=r=>Math.min(1,val(r)/r.need);
+const done=r=>val(r)>=r.need;
+const step=r=>r.t==='$'?5000:1;
+const wd=it=>!!S.w[it.id];
+const RM=Object.fromEntries(R.map(r=>[r.id,r]));
+const SM=Object.fromEntries(STEPS.map(s=>[s.id,s]));
+function clean(d){const v={},n={},w={};if(d&&typeof d==='object'){R.forEach(r=>{if(d.v&&d.v[r.id]!=null)v[r.id]=Math.max(0,Math.round(Number(d.v[r.id])||0));if(d.n&&typeof d.n[r.id]==='string')n[r.id]=d.n[r.id].slice(0,2000)});STEPS.forEach(s=>{if(d.w&&d.w[s.id])w[s.id]=1})}return{v,n,w,at:d&&Number(d.at)||0}}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=clean(l)}catch(e){}
+try{const vv=localStorage.getItem(KEY+'-view');if(vv){const o=JSON.parse(vv);view.hide=!!o.hide}}catch(e){}
+
+function persist(){
+  S.at=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  schedulePush();
+}
+function setV(id,x){const r=RM[id];if(!r)return;let n=Math.max(0,Math.round(Number(x)||0));if(r.total)n=Math.min(n,r.total);S.v[id]=n;persist();paint()}
+
+/* ================= RENDER ================= */
+function header(){
+  const d=R.filter(done).length,p=R.reduce((s,r)=>s+frac(r),0)/R.length*100;
+  $('pct').textContent=(p>=100?100:Math.floor(p))+'%';
+  $('doneTxt').textContent=d+' of 35 requirements done';
+  const wdn=STEPS.filter(wd).length;
+  $('wTxt').textContent=wdn+' of '+STEPS.length+' walkthrough steps done';
+  const nx=STEPS.find(s=>!wd(s));
+  $('nextT').textContent=nx?'· '+C[nx.c].n+': '+nx.t:'· all done';
+  $('vtW').textContent=wdn+'/'+STEPS.length;
+  const ms=STEPS.filter(s=>s.ty==='x');$('vtM').textContent=ms.filter(wd).length+'/'+ms.length;
+  $('vtC').textContent=d+'/35';$('vtG').textContent=GL.length;
+  $('lanes').innerHTML=G.map((name,gi)=>{const rs=R.filter(r=>r.g===gi),dd=rs.filter(done).length;
+    return '<div><div class="seg">'+rs.map(r=>'<button class="dash'+(done(r)?' done':'')+'" data-jump="'+r.id+'" title="'+esc(r.name)+'" aria-label="'+esc(r.name)+', '+Math.round(frac(r)*100)+'%"><i style="width:'+(frac(r)*100)+'%"></i></button>').join('')+'</div><label>'+name+' · '+dd+'/'+rs.length+'</label></div>'}).join('');
+}
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function badge(cls,label,gk){return gk?'<button type="button" class="bd '+cls+'" data-gl="'+gk+'">'+label+'</button>':'<span class="bd '+cls+'">'+label+'</span>'}
+function stepRow(it,nextId,inMiss){
+  const d=wd(it);
+  const badges=[it.ty!=='m'?badge(it.ty,TL[it.ty],TG[it.ty]):'',it.who?badge(it.who,WN[it.who],WG[it.who]):'',it.tr?'<span class="bd tr">Trophy: '+esc(it.tr)+'</span>':'',inMiss?'<span class="bd">'+esc(C[it.c].n)+'</span>':''].join('');
+  const links=it.req.map(id=>{const r=RM[id];return r?'<button class="lk" data-jump="'+id+'">'+esc(r.name)+' <i>'+(r.t==='b'?(done(r)?'done':'to do'):fmt(r,val(r))+'/'+fmt(r,r.need))+'</i></button>':''}).join('')+(inMiss?'<button class="lk go" data-goto="'+it.id+'">Show in walkthrough</button>':'');
+  return '<div class="st '+it.ty+(d?' dn':'')+(it.id===nextId?' nx':'')+'" id="'+(inMiss?'m-':'s-')+it.id+'">'+
+    '<button class="ck" data-step="'+it.id+'" aria-pressed="'+d+'" aria-label="'+(d?'Untick ':'Tick ')+esc(it.t)+'">'+CHECK+'</button>'+
+    '<div><div class="sh"><span class="tt">'+esc(it.t)+'</span>'+(it.n?'<span class="num">#'+it.n+'</span>':'')+badges+'</div>'+(it.d?'<p class="sd">'+link(it.d)+'</p>':'')+(links?'<div class="links">'+links+'</div>':'')+'</div></div>';
+}
+function walk(){
+  const q=view.wq.trim().toLowerCase();
+  const nx=STEPS.find(s=>!wd(s));const nid=nx?nx.id:'';
+  $('rail').innerHTML=C.map((ch,ci)=>{const t=ch.items,dn=t.filter(wd).length,f=t.length?dn/t.length:0;
+    return '<button class="rl'+(ci===view.chap?' on':'')+'" data-chap="'+ci+'"><b>'+esc(ch.n)+'</b><small>'+esc(ch.sub)+' · '+dn+'/'+t.length+'</small><div class="pb'+(f>=1?' ok':'')+'"><i style="width:'+(f*100)+'%"></i></div></button>'}).join('');
+  $('walk').innerHTML=C.map((ch,ci)=>{
+    const dn=ch.items.filter(wd).length;
+    const its=ch.items.filter(s=>(view.wf==='all'||s.ty===view.wf)&&(!view.hide||!wd(s))&&(!q||(s.t+' '+s.d+' '+s.tr+' '+(WN[s.who]||'')).toLowerCase().includes(q)));
+    if(!its.length&&(q||view.wf!=='all'))return '';
+    return '<section class="chap" id="ch-'+ci+'" data-ci="'+ci+'"><div class="chh"><h2>'+esc(ch.n)+(ci>0&&ci<6?': '+esc(ch.sub):'')+'</h2><span>'+dn+' of '+ch.items.length+' done</span></div><p class="intro">'+link(ch.intro)+'</p><div class="steps">'+(its.length?its.map(s=>stepRow(s,nid)).join(''):'<div class="empty">Chapter finished. Untick “Hide finished” to see it again.</div>')+'</div></section>'}).join('')||'<div class="empty">No steps match that search.</div>';
+  $('hide').checked=view.hide;
+}
+function miss(){const nx=STEPS.find(s=>!wd(s));$('miss').innerHTML=STEPS.filter(s=>s.ty==='x').map(s=>stepRow(s,nx?nx.id:'',true)).join('')}
+function prim(){
+  const legend='<div class="pc key"><h3>Reading this guide</h3><p>Each walkthrough step has a box to tick and a coloured tag. Hover or tap a tag or any underlined word to see what it means.</p><div class="legend">'+
+    [['x','Missable'],['u','Unlock'],['o','Side job'],['s','Save'],['J','Jason'],['L','Lucia'],['B','Both']].map(([c,l])=>'<span><b class="bd '+c+'">'+l+'</b></span>').join('')+
+    '<span>Names have a solid underline; terms have a dotted one.</span></div><div class="row"><button class="btn go" data-v="walkthrough">Open the walkthrough</button><button class="btn" data-v="glossary">Browse the glossary</button></div></div>';
+  $('prim').innerHTML=legend+PRIM.map(([h,ps])=>'<article class="pc"><h3>'+esc(h)+'</h3><ul>'+ps.map(p=>'<li>'+link(p)+'</li>').join('')+'</ul></article>').join('');
+}
+function gloss(){
+  const q=view.gq.trim().toLowerCase();
+  $('gk').innerHTML=[['all','All']].concat(Object.entries(KINDS)).map(([k,l])=>'<button class="chip" data-gk="'+k+'" aria-pressed="'+(view.gk===k)+'">'+l+'</button>').join('');
+  const es=Object.values(GM).filter(e=>(view.gk==='all'||e.kind===view.gk)&&(!q||(e.term+' '+e.al.join(' ')+' '+e.def).toLowerCase().includes(q)));
+  if(!es.length){$('gloss').innerHTML='<div class="empty">Nothing matches that search.</div>';return}
+  $('gloss').innerHTML=Object.keys(KINDS).map(k=>{const x=es.filter(e=>e.kind===k).sort((a,b)=>a.term.localeCompare(b.term));if(!x.length)return'';
+    return '<div class="gh"><h2>'+KINDS[k]+'</h2><span>'+x.length+'</span></div><div class="gls">'+x.map(e=>{
+      const refs=e.refs.filter(id=>id!==e.firstStep).slice(0,6);
+      const more=e.refs.length-(e.firstStep&&e.refs.includes(e.firstStep)?1:0)-refs.length;
+      const al=e.al.filter(a=>a.toLowerCase()!==e.term.toLowerCase());
+      return '<article class="ge" id="gl-'+e.k+'"><h3>'+esc(e.term)+'<small>'+KIND1[e.kind]+'</small></h3>'+
+      (al.length?'<span class="also">Also: '+esc(al.join(', '))+'</span>':'')+'<p>'+link(e.def,e.k)+'</p>'+
+      ((e.firstStep||refs.length||e.prim)?'<div class="links">'+(e.prim?'<button class="lk" data-v="start">Explained in Start here</button>':'')+(e.firstStep?'<button class="lk go" data-goto="'+e.firstStep+'">First: '+esc(SM[e.firstStep].t)+'</button>':'')+refs.map(id=>'<button class="lk" data-goto="'+id+'">'+esc(SM[id].t)+' <i>'+esc(C[SM[id].c].n.replace('Chapter ','Ch '))+'</i></button>').join('')+(more>0?'<button class="lk" data-wsearch="'+esc(e.term)+'">+'+more+' more</button>':'')+'</div>':'')+'</article>'}).join('')+'</div>'}).join('');
+}
+function card(r){
+  const v=val(r),d=done(r);
+  const right=r.t==='b'?'':'<span class="need">'+fmt(r,v)+' / '+fmt(r,r.need)+'<small>'+(r.total?'of '+fmt(r,r.total)+' in game':r.t==='$'?'cash target':'no fixed total')+'</small></span>';
+  const tags=[r.all?'<span class="tag all">Every one needed</span>':(r.total?'<span class="tag">Skip '+(r.total-r.need)+'</span>':''),r.early?'<span class="tag early">Start early</span>':'',r.unlock?'<span class="tag">'+esc(r.unlock)+'</span>':''].join('');
+  let ctl;
+  if(r.t==='b')ctl='<button class="btn go" data-tog="'+r.id+'">'+(d?'Completed ✓':'Mark story complete')+'</button>';
+  else{const big=r.t==='$'?25000:10;
+    ctl='<button class="btn" data-add="'+r.id+'" data-n="'+(-step(r))+'" aria-label="Decrease">−</button><input class="nm" id="n-'+r.id+'" inputmode="numeric" value="'+v+'" data-in="'+r.id+'" aria-label="'+esc(r.name)+' progress"><button class="btn" data-add="'+r.id+'" data-n="'+step(r)+'" aria-label="Increase">+</button>'+
+    (r.need>=10?'<button class="btn" data-add="'+r.id+'" data-n="'+big+'">+'+(r.t==='$'?'25k':'10')+'</button>':'')+
+    '<button class="btn go" data-tog="'+r.id+'">'+(d?'Done ✓':'Set done')+'</button>'}
+  const note=S.n[r.id]||'';
+  const feeds=STEPS.filter(s=>s.req.includes(r.id));const byCh=[];feeds.forEach(s=>{if(!byCh.some(x=>x.c===s.c))byCh.push(s)});
+  return '<article class="card'+(d?' done':'')+'" id="c-'+r.id+'"><div class="ch"><h3>'+esc(r.name)+'</h3>'+right+'</div>'+
+    (r.t==='b'?'':'<div class="pb"><i style="width:'+(frac(r)*100)+'%"></i></div>')+
+    '<div class="tags">'+tags+'</div><p class="tip">'+link(r.tip)+'</p>'+
+    (byCh.length?'<div class="links">'+byCh.map(s=>'<button class="lk" data-goto="'+s.id+'">'+esc(s.t)+' <i>'+esc(C[s.c].n.replace('Chapter ','Ch '))+'</i></button>').join('')+'</div>':'')+
+    '<div class="ctl">'+ctl+'</div>'+
+    '<details class="nt"'+(note?' open':'')+'><summary>'+(note?'Your notes':'Add notes')+'</summary><textarea id="t-'+r.id+'" data-note="'+r.id+'" placeholder="Locations left, what you skipped…">'+esc(note)+'</textarea></details></article>';
+}
+function list(){
+  const q=view.q.trim().toLowerCase();
+  let rs=R.filter(r=>(view.g<0||r.g===view.g)&&(view.st==='all'||(view.st==='done')===done(r))&&(!q||(r.name+' '+r.tip+' '+r.unlock).toLowerCase().includes(q)));
+  if(view.sort!=='list')rs=rs.slice().sort((a,b)=>view.sort==='close'?(done(a)-done(b))||frac(b)-frac(a):frac(a)-frac(b));
+  if(!rs.length){$('list').innerHTML='<div class="empty">'+(view.st==='todo'&&!q?'Nothing left here. That group is finished.':'No requirements match.')+'</div>';return}
+  if(view.sort==='list')$('list').innerHTML=G.map((name,gi)=>{const x=rs.filter(r=>r.g===gi);if(!x.length)return'';const all=R.filter(r=>r.g===gi);return '<div class="gh"><h2>'+name+'</h2><span>'+all.filter(done).length+' of '+all.length+' done</span></div><div class="grid">'+x.map(card).join('')+'</div>'}).join('');
+  else $('list').innerHTML='<div class="grid">'+rs.map(card).join('')+'</div>';
+  $('tabs').innerHTML=[['All',-1],...G.map((n,i)=>[n,i])].map(([n,i])=>'<button class="chip" data-g="'+i+'" aria-pressed="'+(view.g===i)+'">'+n+'</button>').join('');
+  $('stat').innerHTML=[['All','all'],['To do','todo'],['Done','done']].map(([n,k])=>'<button class="chip" data-st="'+k+'" aria-pressed="'+(view.st===k)+'">'+n+'</button>').join('');
+}
+const VIEWS={start:'vStart',walkthrough:'vWalk',missables:'vMiss',checklist:'vCheck',glossary:'vGloss'};
+function paint(){
+  const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+  header();
+  Object.entries(VIEWS).forEach(([k,el])=>{$(el).hidden=view.v!==k});
+  document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view.v?'page':'false'));
+  ({start:prim,walkthrough:walk,missables:miss,checklist:list,glossary:gloss})[view.v]();
+  if(id&&$(id)&&$(id)!==document.body){$(id).focus({preventScroll:true});try{if(pos!=null)$(id).setSelectionRange(pos,pos)}catch(e){}}
+}
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function go(v){view.v=v;try{history.replaceState(null,'','#'+v)}catch(e){}hidePop(true);paint()}
+function fromHash(){const h=(location.hash||'').slice(1);if(VIEWS[h])view.v=h}
+function toTop(){const m=document.querySelector('main');window.scrollTo({top:m.offsetTop-60,behavior:'auto'})}
+function flash(el){if(!el)return;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}
+function gotoStep(id){const s=SM[id];if(!s)return;view.wq='';$('wq').value='';view.wf='all';$('wf').value='all';if(view.hide&&wd(s)){view.hide=false}go('walkthrough');view.chap=s.c;walk();const el=$('s-'+id);if(el){el.scrollIntoView({behavior:smooth(),block:'center'});flash(el);const b=el.querySelector('.ck');b&&b.focus({preventScroll:true})}}
+function gotoReq(id){view.g=-1;view.st='all';view.q='';$('q').value='';go('checklist');const c=$('c-'+id);if(c){c.scrollIntoView({behavior:smooth(),block:'center'});flash(c);const n=c.querySelector('input,button.go');n&&n.focus({preventScroll:true})}}
+function gotoGloss(k){view.gq='';$('gq').value='';view.gk='all';go('glossary');const el=$('gl-'+k);if(el){el.scrollIntoView({behavior:smooth(),block:'center'});flash(el)}}
+
+/* ================= TOOLTIP ================= */
+const pop=$('pop');let popFor=null,popTimer=null,pinned=false;
+function showPop(btn,pin){
+  const e=GM[btn.dataset.gl];if(!e)return;clearTimeout(popTimer);popFor=btn;pinned=!!pin;
+  pop.innerHTML='<small>'+esc(KINDS[e.kind])+'</small><b>'+esc(e.term)+'</b><span>'+esc(e.def)+'</span><div class="row"><button type="button" data-glgo="'+e.k+'">Glossary entry</button>'+(e.firstStep?'<button type="button" data-goto="'+e.firstStep+'">'+(e.kind==='person'?'Where you meet them':'Where it comes up')+'</button>':'')+'</div>';
+  pop.classList.add('on');
+  const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(Math.max(12,r.left),vw-pw-12),y=r.bottom+8;if(y+ph>vh-12)y=Math.max(12,r.top-ph-8);
+  pop.style.left=x+'px';pop.style.top=y+'px';btn.setAttribute('aria-describedby','pop');
+}
+function hidePop(now){clearTimeout(popTimer);const f=()=>{pop.classList.remove('on');if(popFor)popFor.removeAttribute('aria-describedby');popFor=null;pinned=false};if(now)f();else popTimer=setTimeout(f,220)}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const b=e.target.closest('[data-gl]');if(b){showPop(b,false)}else if(e.target.closest('#pop')){clearTimeout(popTimer)}});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='touch'||pinned)return;const b=e.target.closest('[data-gl],#pop');if(b&&!(e.relatedTarget&&(e.relatedTarget.closest('#pop')||e.relatedTarget.closest('[data-gl]')===b)))hidePop(false)});
+document.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('[data-gl]');if(b)showPop(b,false);else if(!(e.target.closest&&e.target.closest('#pop')))hidePop(true)});
+window.addEventListener('scroll',()=>{if(pop.classList.contains('on'))hidePop(true)},{passive:true});
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');
+  if(!t){if(!e.target.closest('#pop'))hidePop(true);return}
+  if(t.dataset.gl){if(popFor===t&&pinned)hidePop(true);else showPop(t,true);return}
+  if(t.dataset.glgo){gotoGloss(t.dataset.glgo);return}
+  if(t.dataset.goto){gotoStep(t.dataset.goto);return}
+  hidePop(true);
+  if(t.dataset.v){go(t.dataset.v);toTop()}
+  else if(t.dataset.step){const id=t.dataset.step;if(S.w[id])delete S.w[id];else S.w[id]=1;persist();const y=t.getBoundingClientRect().top;const pre=t.closest('.st').id;paint();const n=$(pre);const b=n&&n.querySelector('.ck');if(b){window.scrollBy(0,b.getBoundingClientRect().top-y);b.focus({preventScroll:true})}}
+  else if(t.dataset.chap!=null){view.chap=Number(t.dataset.chap);const s=$('ch-'+view.chap);if(s)s.scrollIntoView({behavior:smooth(),block:'start'});walk()}
+  else if(t.id==='next'){const nx=STEPS.find(s=>!wd(s));if(nx)gotoStep(nx.id);else go('checklist')}
+  else if(t.dataset.wsearch){view.wq=t.dataset.wsearch;go('walkthrough');$('wq').value=view.wq;walk();toTop()}
+  else if(t.dataset.add){const r=RM[t.dataset.add];setV(r.id,val(r)+Number(t.dataset.n))}
+  else if(t.dataset.tog){const r=RM[t.dataset.tog];setV(r.id,done(r)?(r.t==='b'?0:Math.max(0,r.need-step(r))):r.need)}
+  else if(t.dataset.g!=null){view.g=Number(t.dataset.g);list()}
+  else if(t.dataset.st){view.st=t.dataset.st;list()}
+  else if(t.dataset.gk){view.gk=t.dataset.gk;gloss()}
+  else if(t.dataset.jump){gotoReq(t.dataset.jump)}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.in)setV(t.dataset.in,t.value.replace(/[^0-9]/g,''));else if(t.id==='hide'){view.hide=t.checked;try{localStorage.setItem(KEY+'-view',JSON.stringify({hide:view.hide}))}catch(e){}walk()}else if(t.id==='wf'){view.wf=t.value;walk()}else if(t.id==='sort'){view.sort=t.value;list()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(t.dataset&&t.dataset.in&&e.key==='Enter')setV(t.dataset.in,t.value.replace(/[^0-9]/g,''));if(e.key==='Escape'){hidePop(true);closeM()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.note){S.n[t.dataset.note]=t.value.slice(0,2000);persist()}else if(t.id==='q'){view.q=t.value;list()}else if(t.id==='wq'){view.wq=t.value;walk()}else if(t.id==='gq'){view.gq=t.value;gloss()}});
+window.addEventListener('hashchange',()=>{fromHash();paint()});
+const chObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&view.v==='walkthrough'){const ci=Number(en.target.dataset.ci);if(ci!==view.chap){view.chap=ci;document.querySelectorAll('.rl').forEach(b=>b.classList.toggle('on',Number(b.dataset.chap)===ci))}}})},{rootMargin:'-30% 0px -60% 0px'});
+const chMo=new MutationObserver(()=>{document.querySelectorAll('.chap:not([data-o])').forEach(s=>{s.dataset.o=1;chObs.observe(s)})});
+chMo.observe($('walk'),{childList:true});
+
+/* ================= BACKUP ================= */
+function modal(title,text,value,buttons){$('mt').textContent=title;$('mp').textContent=text;$('mx').value=value==null?'':value;$('mx').style.display=value==null?'none':'';$('mb').innerHTML='';buttons.forEach(([l,f,g])=>{const b=document.createElement('button');b.className='btn'+(g?' go':'');b.textContent=l;b.onclick=f;$('mb').appendChild(b)});$('modal').classList.add('on')}
+function closeM(){$('modal').classList.remove('on')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+$('exp').onclick=()=>modal('Copy progress as text','Copy this text and keep it somewhere safe. Paste it into Paste text to bring your progress back on any device. Backups from the Claude version of this tracker work too.',payload(),[['Copy',async function(){try{await navigator.clipboard.writeText($('mx').value);this.textContent='Copied'}catch(e){$('mx').select();this.textContent='Press Ctrl+C'}},true],['Close',closeM]]);
+$('imp').onclick=()=>modal('Paste progress text','Paste a backup below, from this app or from the Claude version. It replaces your current progress.','',[['Restore',()=>{try{const d=JSON.parse($('mx').value);if(!d||typeof d!=='object'||(!d.v&&!d.w))throw 0;S=clean(d);persist();paint();closeM()}catch(e){$('mp').textContent="That doesn't look like a backup from this tracker. Check you pasted all of it."}},true],['Cancel',closeM]]);
+$('rst').onclick=()=>modal('Reset everything?','This clears every walkthrough tick, counter and note, here and in your automatic backup. Save a backup file first if you might want them back.',null,[['Reset all',()=>{S={v:{},n:{},w:{},at:0};persist();paint();closeM()},true],['Cancel',closeM]]);
+
+fromHash();if(!view.v)view.v=Object.keys(S.w).length||Object.keys(S.v).length?'walkthrough':'start';
+paint();
+
+/* ================= BACKUP FILE ================= */
+function stamp(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+$('fileOut').onclick=async()=>{const name='gta6-progress-'+stamp()+'.json';const blob=new Blob([payload()],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'GTA 6 progress backup'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$('fileIn').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d!=='object'||(!d.v&&!d.w))throw 0;
+  modal('Restore this backup?','It has '+Object.keys(d.w||{}).length+' walkthrough ticks. It replaces what is on this phone now.',null,[['Restore',()=>{S=clean(d);persist();paint();closeM()},true],['Cancel',closeM]])}catch(err){modal('Not a backup file',"That file doesn't look like a backup from this tracker.",null,[['OK',closeM,true]])}};
+
+/* ================= AUTOMATIC BACKUP (secret GitHub Gist) ================= */
+const SK=KEY+'-sync',FN='gta6-progress.json',API='https://api.github.com';
+let SY={token:'',gist:'',last:0,pending:false};
+try{Object.assign(SY,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+const saveSY=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
+function payload(){return JSON.stringify({app:'gta6-100',ver:1,at:S.at||0,v:S.v,n:S.n,w:S.w})}
+function pill(t,cls){const b=$('save');b.textContent=t;b.className='save'+(cls?' '+cls:'')}
+function ago(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function idle(){if(!SY.token||!SY.gist)pill('Saved on this phone · set up backup','warn');else if(SY.pending)pill(navigator.onLine?'Backing up…':'Offline · backs up when online','warn');else pill('Backed up '+ago(SY.last),'ok')}
+async function gh(path,opt){opt=opt||{};const h={'Accept':'application/vnd.github+json','Authorization':'Bearer '+SY.token,'X-GitHub-Api-Version':'2022-11-28'};if(opt.body)h['Content-Type']='application/json';
+  const r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body,cache:'no-store'});if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.status===204?null:r.json()}
+async function readGist(id){const g=await gh('/gists/'+id);const f=g&&g.files&&g.files[FN];if(!f)return null;let t=f.content;if(f.truncated&&f.raw_url){t=await (await fetch(f.raw_url,{cache:'no-store'})).text()}try{return JSON.parse(t)}catch(e){return null}}
+function why(e){return e&&e.status===401?'GitHub rejected the token. It may have expired: make a new one.':e&&e.status===404?'The backup file is gone from GitHub. Turn backup off and on again to make a new one.':e&&e.status===403?'GitHub is limiting requests right now. It will retry shortly.':'Could not reach GitHub. It will retry when you are online.'}
+let pushT=null,busy=false,retryT=null;
+function schedulePush(){if(!SY.token||!SY.gist){idle();return}SY.pending=true;saveSY();idle();clearTimeout(pushT);pushT=setTimeout(push,1500)}
+async function push(){
+  if(!SY.token||!SY.gist)return;if(busy){clearTimeout(pushT);pushT=setTimeout(push,1500);return}
+  if(!navigator.onLine){idle();return}
+  busy=true;try{await gh('/gists/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:payload()}}})});SY.pending=false;SY.last=Date.now();saveSY();idle()}
+  catch(e){pill(e.status===401?'Backup token expired · tap to fix':'Backup failed · retrying','warn');if(e.status!==401&&e.status!==404){clearTimeout(retryT);retryT=setTimeout(push,30000)}}
+  finally{busy=false}
+}
+async function pull(){
+  if(!SY.token||!SY.gist||!navigator.onLine){idle();return}
+  try{const d=await readGist(SY.gist);
+    if(d&&(Number(d.at)||0)>(S.at||0)&&!SY.pending){S=clean(d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.last=Date.now();saveSY();paint();pill('Updated from your backup','ok');setTimeout(idle,4000)}
+    else if(!d||SY.pending||(Number(d.at)||0)<(S.at||0))await push();
+    else{SY.last=Date.now();saveSY();idle()}
+  }catch(e){pill(e.status===401?'Backup token expired · tap to fix':'Offline · backs up when online','warn')}
+}
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const count=d=>pl(Object.keys((d&&d.w)||{}).length,'walkthrough tick')+' and '+pl(Object.keys((d&&d.v)||{}).length,'counter');
+async function connect(){
+  const tok=$('syTok').value.trim();if(!tok){$('syMsg').textContent='Paste the token first.';return}
+  $('syMsg').textContent='Connecting…';const old=SY.token;SY.token=tok;
+  try{let found=null;
+    for(let p=1;p<=10&&!found;p++){const list=await gh('/gists?per_page=100&page='+p);if(!list||!list.length)break;found=list.find(g=>g.files&&g.files[FN])||null}
+    if(!found){const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'GTA 6 100% tracker progress (do not delete)',public:false,files:{[FN]:{content:payload()}}})});
+      SY.gist=g.id;SY.pending=false;SY.last=Date.now();saveSY();$('syTok').value='';syncUI('Connected. A secret backup file was created in your GitHub account, and every change will be copied there.');return}
+    const remote=await readGist(found.id);SY.gist=found.id;saveSY();$('syTok').value='';
+    const localHas=Object.keys(S.w).length||Object.keys(S.v).length;
+    if(!localHas&&remote){S=clean(remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.pending=false;SY.last=Date.now();saveSY();paint();syncUI('Connected and restored your backup ('+count(remote)+').');return}
+    if(!remote){SY.pending=true;saveSY();await push();syncUI('Connected. Your progress is now backed up.');return}
+    syncUI('Found an existing backup. Which one should win?',[
+      ['Use the backup ('+count(remote)+')',()=>{S=clean(remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.pending=false;SY.last=Date.now();saveSY();paint();syncUI('Restored your backup.')},true],
+      ['Keep this phone ('+count(S)+')',async()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.pending=true;saveSY();await push();syncUI('This phone’s progress is now the backup.')}]]);
+  }catch(e){SY.token=old;saveSY();$('syMsg').textContent=why(e)}
+}
+function syncUI(msg,choice){
+  const on=!!(SY.token&&SY.gist);
+  $('sySetup').hidden=on&&!choice?true:on;
+  $('syState').textContent=on?('Automatic backup is on. Last backed up '+(ago(SY.last)||'not yet')+'. Every change is copied to a secret file in your GitHub account, so you can restore it on any device by connecting there too.'):'Every change saves on this phone. Connect GitHub once and each change is also copied to a secret file in your account. Connecting on another device brings your progress there.';
+  $('syMsg').textContent=msg||'';
+  const bs=choice||(on?[['Back up now',async()=>{$('syMsg').textContent='Backing up…';SY.pending=true;await push();$('syMsg').textContent=SY.pending?'Could not back up yet. It will retry.':'Backed up.'},true],['Check for newer progress',async()=>{$('syMsg').textContent='Checking…';await pull();$('syMsg').textContent='Up to date.'}],['Turn off',()=>{SY={token:'',gist:'',last:0,pending:false};saveSY();idle();syncUI('Automatic backup is off. Your backup file stays in GitHub until you delete it.')}],['Close',closeS]]:[['Connect',connect,true],['Close',closeS]]);
+  $('syBtns').innerHTML='';bs.forEach(([l,f,g])=>{const b=document.createElement('button');b.className='btn'+(g?' go':'');b.textContent=l;b.onclick=f;$('syBtns').appendChild(b)});
+  $('sync').classList.add('on');
+}
+function closeS(){$('sync').classList.remove('on')}
+$('syOpen').onclick=()=>syncUI();
+$('save').onclick=()=>syncUI();
+$('sync').addEventListener('click',e=>{if(e.target.id==='sync')closeS()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+window.addEventListener('online',()=>{SY.pending?push():pull()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull();else if(SY.pending)push()});
+setInterval(()=>{if(document.visibilityState==='visible')idle()},60000);
+idle();pull();
+
+/* ================= INSTALLABLE APP ================= */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+</script>
+</body>
+</html>
